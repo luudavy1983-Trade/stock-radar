@@ -5,9 +5,14 @@ const ROOT_DIR = process.cwd();
 const DATA_DIR = path.join(ROOT_DIR, "data");
 const OUTPUT_FILE = path.join(DATA_DIR, "latest.json");
 
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY ? process.env.GEMINI_API_KEY.trim() : "";
-const GROQ_API_KEY = process.env.GROQ_API_KEY ? process.env.GROQ_API_KEY.trim() : "";
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY
+  ? process.env.GEMINI_API_KEY.trim()
+  : "";
+const GROQ_API_KEY = process.env.GROQ_API_KEY
+  ? process.env.GROQ_API_KEY.trim()
+  : "";
 
+// Danh sách model thử theo thứ tự ưu tiên
 const CANDIDATE_MODELS = [
   { provider: "gemini", model: "gemini-3.1-flash-lite" },
   { provider: "gemini", model: "gemini-4-hydrogen" },
@@ -62,16 +67,26 @@ function extractJsonObject(text) {
   }
 }
 
+function buildGeminiUrl(model) {
+  const url = new URL("[https://generativelanguage.googleapis.com](https://generativelanguage.googleapis.com)");
+  const safeModel = encodeURIComponent(model);
+  url.pathname = "/v1beta/models/" + safeModel + ":generateContent";
+  url.searchParams.set("key", GEMINI_API_KEY);
+  return url.toString();
+}
+
+function buildGroqUrl() {
+  const url = new URL("[https://api.groq.com](https://api.groq.com)");
+  url.pathname = "/openai/v1/chat/completions";
+  return url.toString();
+}
+
 async function callGemini(model, systemPrompt, userPrompt) {
   if (!GEMINI_API_KEY) {
     throw new Error("Thiếu GEMINI_API_KEY");
   }
 
-  const endpoint =
-    "https://generativelanguage.googleapis.com/v1beta/models/https://generativelanguage.googleapis.com/v1beta/models/" +
-    encodeURIComponent(model) +
-    ":generateContent?key=" +
-    encodeURIComponent(GEMINI_API_KEY);
+  const endpoint = buildGeminiUrl(model);
 
   const res = await fetch(endpoint, {
     method: "POST",
@@ -95,14 +110,22 @@ async function callGemini(model, systemPrompt, userPrompt) {
 
   const bodyText = await res.text();
   if (!res.ok) {
-    throw new Error("Gemini HTTP " + res.status + ": " + bodyText.slice(0, 240));
+    throw new Error(
+      "Gemini HTTP " + res.status + ": " + bodyText.slice(0, 240)
+    );
   }
 
   const data = JSON.parse(bodyText);
-  const rawText = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
-    ? data.candidates[0].content.parts.map((p) => p.text || "").join("")
-    : "";
+  const parts =
+    data &&
+    data.candidates &&
+    data.candidates[0] &&
+    data.candidates[0].content &&
+    Array.isArray(data.candidates[0].content.parts)
+      ? data.candidates[0].content.parts
+      : [];
 
+  const rawText = parts.map((p) => p.text || "").join("");
   const parsed = extractJsonObject(rawText);
   if (!parsed) {
     throw new Error("Gemini trả về nội dung không phải JSON hợp lệ");
@@ -115,7 +138,7 @@ async function callGroq(model, systemPrompt, userPrompt) {
     throw new Error("Thiếu GROQ_API_KEY");
   }
 
-  const endpoint = "https://api.groq.com/openai/v1/chat/completions/https://api.groq.com/openai/v1/chat/completions";
+  const endpoint = buildGroqUrl();
 
   const res = await fetch(endpoint, {
     method: "POST",
@@ -140,9 +163,14 @@ async function callGroq(model, systemPrompt, userPrompt) {
   }
 
   const data = JSON.parse(bodyText);
-  const rawText = data && data.choices && data.choices[0] && data.choices[0].message
-    ? data.choices[0].message.content || ""
-    : "";
+  const rawText =
+    data &&
+    data.choices &&
+    data.choices[0] &&
+    data.choices[0].message &&
+    typeof data.choices[0].message.content === "string"
+      ? data.choices[0].message.content
+      : "";
 
   const parsed = extractJsonObject(rawText);
   if (!parsed) {
@@ -154,13 +182,17 @@ async function callGroq(model, systemPrompt, userPrompt) {
 async function runAiRotation(systemPrompt, userPrompt) {
   for (const item of CANDIDATE_MODELS) {
     try {
-      console.log("[AI Rotate] Đang thử " + item.provider + ":" + item.model + "...");
+      console.log(
+        "[AI Rotate] Đang thử " + item.provider + ":" + item.model + "..."
+      );
       const result =
         item.provider === "gemini"
           ? await callGemini(item.model, systemPrompt, userPrompt)
           : await callGroq(item.model, systemPrompt, userPrompt);
 
-      console.log("[AI Rotate] Thành công với " + item.provider + ":" + item.model);
+      console.log(
+        "[AI Rotate] Thành công với " + item.provider + ":" + item.model
+      );
       return {
         provider: item.provider,
         model: item.model,
@@ -168,7 +200,12 @@ async function runAiRotation(systemPrompt, userPrompt) {
       };
     } catch (err) {
       console.warn(
-        "[AI Rotate] " + item.provider + ":" + item.model + " thất bại -> " + err.message
+        "[AI Rotate] " +
+          item.provider +
+          ":" +
+          item.model +
+          " thất bại -> " +
+          err.message
       );
     }
   }
@@ -181,8 +218,10 @@ async function main() {
 
   const contextPayload = {
     syncedAt,
-    existingMacro: existingData && existingData.macro ? existingData.macro : null,
-    existingSignals: existingData && existingData.signals ? existingData.signals : [],
+    existingMacro:
+      existingData && existingData.macro ? existingData.macro : null,
+    existingSignals:
+      existingData && existingData.signals ? existingData.signals : [],
   };
 
   const systemPrompt = [
