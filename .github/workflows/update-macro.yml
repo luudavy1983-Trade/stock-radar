@@ -1,0 +1,56 @@
+name: Update Macro JSON
+on:
+  schedule:
+    - cron: "0 */4 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh timestamp and USD/VND reference
+        run: |
+          mkdir -p data
+          NOW_VN=$(TZ="Asia/Ho_Chi_Minh" date "+%Y-%m-%d %H:%M (GMT+7)")
+          USD_VND=$(curl -fsSL "https://open.er-api.com/v6/latest/USD" | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8')); console.log(d.rates?.VND ? Math.round(d.rates.VND).toLocaleString('en-US') : '25,450');" || echo "25,450")
+          cat > data/macro.json <<EOF
+          {
+            "updatedAt": "${NOW_VN}",
+            "regions": {
+              "VN": {
+                "rate": { "label": "Lãi suất điều hành", "value": "4.50%", "delta": "Cập nhật cron", "pressure": 0 },
+                "fx": { "label": "Tỷ giá USD/VND", "value": "${USD_VND}", "delta": "Nguồn tỷ giá mở", "pressure": -1 },
+                "cpi": { "label": "CPI / Lạm phát", "value": "3.6%", "delta": "Cần đối chiếu GSO", "pressure": 0 }
+              },
+              "US": {
+                "rate": { "label": "Lãi suất Fed (FFR)", "value": "4.25% - 4.50%", "delta": "Cập nhật cron", "pressure": 0 },
+                "fx": { "label": "DXY Index", "value": "106.8", "delta": "Cấu hình thủ công", "pressure": -1 },
+                "cpi": { "label": "US CPI YoY", "value": "2.9%", "delta": "Cấu hình thủ công", "pressure": 1 }
+              },
+              "GLOBAL": {
+                "rate": { "label": "Lợi suất 10Y", "value": "4.38%", "delta": "Cấu hình thủ công", "pressure": -1 },
+                "fx": { "label": "USD/VND & DXY", "value": "${USD_VND} / 106.8", "delta": "Theo dõi kép", "pressure": -1 },
+                "cpi": { "label": "Lạm phát kỳ vọng", "value": "Cao hơn TB", "delta": "Phòng thủ", "pressure": 1 }
+              }
+            },
+            "sectors": {
+              "Ngân hàng": { "pressure": 0, "note": "Nhạy cảm thanh khoản và tăng trưởng tín dụng." },
+              "Công nghệ": { "pressure": 1, "note": "Hưởng lợi chu kỳ chuyển đổi số/AI." },
+              "Thép": { "pressure": -1, "note": "Phụ thuộc đầu tư công, BĐS và giá thép khu vực." },
+              "US/Tech": { "pressure": 1, "note": "Nhạy cảm lợi suất trái phiếu." },
+              "Commodity": { "pressure": 1, "note": "Chịu tác động mạnh từ USD và địa chính trị." },
+              "Chỉ số": { "pressure": 0, "note": "Cần đối chiếu độ rộng thị trường." }
+            }
+          }
+          EOF
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/macro.json
+          git diff --staged --quiet || git commit -m "chore: update macro.json"
+          git push
