@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28 23:47:04 (GMT+7)",
+  "updatedAt": "2026-12-29 00:43:15 (GMT+7)",
   "usdVnd": "25,920",
   "globalMacroNews": [
     "Why Raising Interest Rates Won’t Fix Geopolitical Inflation: UMD's Michael Faulkender on the November CPI Report | Newswise - Newswise",
@@ -195,16 +195,16 @@
       }
     }
   },
-  "syncedAt": "2026-12-28 23:47:04 (GMT+7)",
+  "syncedAt": "2026-12-29 00:43:15 (GMT+7)",
   "provider": "gemini",
   "model": "gemini-3.1-flash-lite",
   "analysis": {
-    "macro_summary": "Kinh tế vĩ mô cuối năm 2026 duy trì sự ổn định với áp lực lạm phát được kiểm soát, tuy nhiên dòng tiền có xu hướng thận trọng trước kỳ nghỉ lễ dài ngày và tâm lý chờ đợi các chính sách điều hành đầu năm 2027.",
+    "macro_summary": "Thị trường đang trong giai đoạn cuối năm với thanh khoản thấp, tâm lý nhà đầu tư thận trọng chờ đợi các báo cáo kết quả kinh doanh quý 4 và định hướng chính sách tiền tệ đầu năm 2027.",
     "market_bias": "Trung lập",
     "highlights": [
-      "Thanh khoản thị trường sụt giảm do yếu tố mùa vụ cuối năm.",
-      "Khối ngoại duy trì trạng thái giao dịch giằng co, tập trung vào các cổ phiếu vốn hóa lớn có nền tảng cơ bản tốt.",
-      "Nhà đầu tư ưu tiên chiến lược phòng thủ, giữ tỷ trọng tiền mặt cao để chờ đợi xu hướng rõ ràng hơn trong quý 1/2027."
+      "Dòng tiền có xu hướng rút lui để bảo toàn lợi nhuận trước kỳ nghỉ lễ dài ngày.",
+      "Áp lực tỷ giá và lãi suất vẫn là biến số cần theo dõi sát sao trong ngắn hạn.",
+      "Nhóm cổ phiếu vốn hóa lớn thiếu động lực bứt phá, dòng tiền tập trung phân hóa vào các mã có câu chuyện riêng."
     ]
   }
 }
