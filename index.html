@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trạm Phân Tích Kỹ Thuật & Vĩ Mô - Ticket 1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+  <header class="border-b border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2">
+      <input id="searchInput" type="text" placeholder="Tìm mã (VD: FPT, NVDA)..." class="px-3 py-1.5 rounded bg-slate-900 border border-slate-700 text-sm" />
+      <select id="tfSelect" class="px-2.5 py-1.5 rounded bg-slate-900 border border-slate-700 text-sm">
+        <option value="15m">15m</option>
+        <option value="1H">1H</option>
+        <option value="4H">4H</option>
+        <option value="1D" selected>1D</option>
+      </select>
+      <button id="refreshBtn" class="px-3 py-1.5 rounded bg-emerald-600 text-white text-sm">Làm mới thủ công</button>
+    </div>
+    <div class="flex items-center gap-2 text-xs">
+      <span id="statusBadge" class="px-2.5 py-1 rounded bg-slate-800 text-emerald-300">Nguồn mẫu/cục bộ · Cập nhật: --:--:-- (GMT+7)</span>
+      <button id="themeBtn" class="px-2.5 py-1 rounded border border-slate-700">Dark/Light</button>
+    </div>
+  </header>
+
+  <div class="flex-1 grid grid-cols-1 md:grid-cols-12">
+    <aside class="md:col-span-3 border-r border-slate-800 p-4 space-y-3">
+      <h2 class="font-semibold text-sm">Watchlist</h2>
+      <div class="flex gap-1.5">
+        <input id="newSymbol" placeholder="Mã mới" class="w-24 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-sm" />
+        <input id="newSector" placeholder="Ngành" class="flex-1 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-sm" />
+        <button id="addBtn" class="px-2.5 py-1 rounded bg-sky-600 text-sm">+</button>
+      </div>
+      <ul id="watchlist" class="space-y-1.5 text-sm"></ul>
+    </aside>
+
+    <main class="md:col-span-9 p-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <section class="lg:col-span-2 rounded border border-slate-800 p-4 bg-slate-900/60">
+        <h3 class="font-semibold">(a) Biểu đồ kỹ thuật — <span id="activeTitle">VCB · 1D</span></h3>
+        <p class="text-xs text-slate-400 mt-1">Khung giữ chỗ cho Ticket 2 (chưa gắn biểu đồ/chỉ báo chi tiết).</p>
+      </section>
+      <section class="rounded border border-slate-800 p-4 bg-slate-900/60">
+        <h3 class="font-semibold">(b) Bảng vĩ mô realtime</h3>
+        <p class="text-xs text-slate-400 mt-1">Khung giữ chỗ cho Ticket 3 (lãi suất, tỷ giá, lạm phát, ngành).</p>
+      </section>
+      <section class="rounded border border-slate-800 p-4 bg-slate-900/60">
+        <h3 class="font-semibold">(c) Đối chiếu Kỹ thuật vs Vĩ mô</h3>
+        <p class="text-xs text-slate-400 mt-1">Khung giữ chỗ cho Ticket 3 (không có ô nhập khuyến nghị broker).</p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="border-t border-slate-800 px-4 py-3 text-xs text-slate-400">
+    Lưu ý miễn trừ: Thông tin chỉ phục vụ phân tích tham khảo và quản trị rủi ro, không phải tư vấn đầu tư hay cam kết lợi nhuận.
+  </footer>
+
+  <script>
+    const KEY = 'stock_radar_t1_v1';
+    const defaults = [
+      { sym: 'VCB', sector: 'VN30/Ngân hàng' }, { sym: 'FPT', sector: 'VN30/Công nghệ' },
+      { sym: 'HPG', sector: 'VN30/Thép' }, { sym: 'NVDA', sector: 'US/Tech' },
+      { sym: 'XAUUSD', sector: 'Commodity' }, { sym: 'VNINDEX', sector: 'Chỉ số' }
+    ];
+    let state = JSON.parse(localStorage.getItem(KEY) || 'null') || {
+      items: defaults, active: 'VCB', tf: '1D', dark: true, updatedAt: ''
+    };
+    const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+    const nowGMT7 = () => new Date().toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false }) + ' (GMT+7)';
+    function render() {
+      document.documentElement.classList.toggle('dark', state.dark);
+      document.getElementById('tfSelect').value = state.tf;
+      const cur = state.items.find(x => x.sym === state.active) || state.items[0];
+      state.active = cur ? cur.sym : '';
+      document.getElementById('activeTitle').textContent = `${state.active || 'Chưa chọn'} · ${state.tf}`;
+      document.getElementById('statusBadge').textContent = `Nguồn mẫu/cục bộ · Cập nhật: ${state.updatedAt || '--:--:-- (GMT+7)'}`;
+      const ul = document.getElementById('watchlist');
+      ul.innerHTML = '';
+      state.items.forEach(item => {
+        const li = document.createElement('li');
+        li.className = `flex items-center justify-between px-2.5 py-1.5 rounded border ${item.sym === state.active ? 'border-emerald-500 bg-emerald-950/40' : 'border-slate-800'}`;
+        li.innerHTML = `<button class="text-left flex-1"><strong>${item.sym}</strong> <span class="text-xs text-slate-400">${item.sector}</span></button><button class="text-rose-400 text-xs px-1">x</button>`;
+        li.children[0].onclick = () => { state.active = item.sym; save(); render(); };
+        li.children[1].onclick = () => { state.items = state.items.filter(x => x.sym !== item.sym); save(); render(); };
+        ul.appendChild(li);
+      });
+    }
+    document.getElementById('addBtn').onclick = () => {
+      const sym = document.getElementById('newSymbol').value.trim().toUpperCase();
+      const sector = document.getElementById('newSector').value.trim() || 'Tùy chỉnh';
+      if (!sym) return;
+      if (!state.items.some(x => x.sym === sym)) state.items.unshift({ sym, sector });
+      state.active = sym; document.getElementById('newSymbol').value = ''; document.getElementById('newSector').value = '';
+      save(); render();
+    };
+    document.getElementById('searchInput').oninput = (e) => {
+      const q = e.target.value.trim().toUpperCase();
+      const found = state.items.find(x => x.sym.includes(q));
+      if (q && found) { state.active = found.sym; save(); render(); }
+    };
+    document.getElementById('tfSelect').onchange = (e) => { state.tf = e.target.value; save(); render(); };
+    document.getElementById('refreshBtn').onclick = () => { state.updatedAt = nowGMT7(); save(); render(); };
+    document.getElementById('themeBtn').onclick = () => { state.dark = !state.dark; save(); render(); };
+    if (!state.updatedAt) state.updatedAt = nowGMT7();
+    render();
+  </script>
+</body>
+</html>
