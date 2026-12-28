@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28 22:45:00 (GMT+7)",
+  "updatedAt": "2026-12-28 23:47:04 (GMT+7)",
   "usdVnd": "25,920",
   "globalMacroNews": [
     "Why Raising Interest Rates Won’t Fix Geopolitical Inflation: UMD's Michael Faulkender on the November CPI Report | Newswise - Newswise",
@@ -195,16 +195,16 @@
       }
     }
   },
-  "syncedAt": "2026-12-28 22:45:00 (GMT+7)",
-  "provider": "groq",
-  "model": "openai/gpt-oss-20b",
+  "syncedAt": "2026-12-28 23:47:04 (GMT+7)",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
   "analysis": {
-    "macro_summary": "Tình hình kinh tế toàn cầu vẫn ổn định, nhưng lạm phát ở Mỹ vẫn cao, gây áp lực lên thị trường tài chính.",
+    "macro_summary": "Kinh tế vĩ mô cuối năm 2026 duy trì sự ổn định với áp lực lạm phát được kiểm soát, tuy nhiên dòng tiền có xu hướng thận trọng trước kỳ nghỉ lễ dài ngày và tâm lý chờ đợi các chính sách điều hành đầu năm 2027.",
     "market_bias": "Trung lập",
     "highlights": [
-      "Tỷ giá USD/JPY tiếp tục giảm nhẹ",
-      "Chỉ số VIX giảm, giảm độ bất ổn",
-      "Lợi nhuận doanh nghiệp Mỹ tăng 3% so với cùng kỳ"
+      "Thanh khoản thị trường sụt giảm do yếu tố mùa vụ cuối năm.",
+      "Khối ngoại duy trì trạng thái giao dịch giằng co, tập trung vào các cổ phiếu vốn hóa lớn có nền tảng cơ bản tốt.",
+      "Nhà đầu tư ưu tiên chiến lược phòng thủ, giữ tỷ trọng tiền mặt cao để chờ đợi xu hướng rõ ràng hơn trong quý 1/2027."
     ]
   }
 }
