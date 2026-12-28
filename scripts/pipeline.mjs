@@ -1,204 +1,234 @@
-import fs from 'node:fs';
-import path from 'node:path';
+import fs from "node:fs/promises";
+import path from "node:path";
 
-const SYMBOLS = [
-  { sym: 'XAUUSD', market: 'GLOBAL', sector: 'Commodity', query: 'gold xauusd geopolitics fed rate' },
-  { sym: 'NVDA', market: 'US', sector: 'US/Tech', query: 'NVDA Nvidia earnings semiconductor' },
-  { sym: 'VCB', market: 'VN', sector: 'VN30/Ngân hàng', query: 'Vietcombank VCB kết quả kinh doanh ngân hàng' },
-  { sym: 'FPT', market: 'VN', sector: 'VN30/Công nghệ', query: 'FPT doanh thu lợi nhuận công nghệ' },
-  { sym: 'HPG', market: 'VN', sector: 'VN30/Thép', query: 'Hòa Phát HPG thép bất động sản' }
+const ROOT_DIR = process.cwd();
+const DATA_DIR = path.join(ROOT_DIR, "data");
+const OUTPUT_FILE = path.join(DATA_DIR, "latest.json");
+
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY?.trim() || "";
+const GROQ_API_KEY = process.env.GROQ_API_KEY?.trim() || "";
+
+// Danh sách model ưu tiên: Gemini -> Groq
+const CANDIDATE_MODELS = [
+  { provider: "gemini", model: "gemini-3.1-flash-lite" },
+  { provider: "gemini", model: "gemini-4-hydrogen" },
+  { provider: "gemini", model: "gemini-3.8-flash" },
+  { provider: "groq", model: "openai/gpt-oss-20b" },
+  { provider: "groq", model: "openai/gpt-oss-120b" },
+  { provider: "groq", model: "qwen/qwen3.8-27b" },
 ];
 
-const nowVN = () => new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' }) + ' (GMT+7)';
+function getVietnamTimestamp() {
+  const now = new Date();
+  const formatter = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Asia/Ho_Chi_Minh",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  });
+  return `${formatter.format(now)} (GMT+7)`;
+}
 
-// 1. Lấy tỷ giá USD/VND thật
-async function fetchUsdVnd() {
+async function readExistingData() {
   try {
-    const r = await fetch('https://open.er-api.com/v6/latest/USD');
-    const j = await r.json();
-    return j?.rates?.VND ? Math.round(j.rates.VND).toLocaleString('en-US') : '25,450';
-  } catch { return '25,450'; }
+    const raw = await fs.readFile(OUTPUT_FILE, "utf8");
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
 }
 
-// 2. Lấy giá & tính chỉ báo cơ bản (ưu tiên Twelve Data nếu có key, fallback Gold API / Yahoo)
-async function fetchTechnical(item) {
-  const tdKey = process.env.TWELVE_DATA_KEY;
-  if (tdKey && (item.sym === 'XAUUSD' || item.sym === 'NVDA')) {
-    try {
-      const tdSym = item.sym === 'XAUUSD' ? 'XAU/USD' : item.sym;
-      const r = await fetch(`https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(tdSym)}&interval=1day&outputsize=50&apikey=${tdKey}`);
-      const j = await r.json();
-      if (Array.isArray(j.values) && j.values.length >= 20) {
-        const closes = j.values.map(v => parseFloat(v.close)).reverse();
-        const highs = j.values.map(v => parseFloat(v.high)).reverse();
-        const lows = j.values.map(v => parseFloat(v.low)).reverse();
-        const price = closes[closes.length - 1];
-        const ema20 = closes.slice(-20).reduce((a, b) => a + b, 0) / 20;
-        const ema50 = closes.reduce((a, b) => a + b, 0) / closes.length;
-        const support = Math.min(...lows.slice(-20));
-        const resistance = Math.max(...highs.slice(-20));
-        const trend = price > ema20 && ema20 >= ema50 ? 'Tăng' : price < ema20 && ema20 <= ema50 ? 'Giảm' : 'Sideway';
-        return {
-          source: 'Twelve Data (OHLCV thật)',
-          price: +price.toFixed(2),
-          trend,
-          ema20: +ema20.toFixed(2),
-          ema50: +ema50.toFixed(2),
-          support: +support.toFixed(2),
-          resistance: +resistance.toFixed(2)
-        };
-      }
-    } catch {}
-  }
+function extractJsonObject(text) {
+  if (!text) return null;
+  const cleaned = text
+    .replace(/^```json\s*/i, "")
+    .replace(/^```\s*/i, "")
+    .replace(/\s*```$/i, "")
+    .trim();
 
-  // Fallback miễn phí không cần key cho XAUUSD
-  if (item.sym === 'XAUUSD') {
-    try {
-      const r = await fetch('https://api.gold-api.com/price/XAU');
-      const j = await r.json();
-      if (typeof j.price === 'number') {
-        const p = j.price;
-        return {
-          source: 'gold-api.com (Spot thật)',
-          price: +p.toFixed(2),
-          trend: 'Theo dõi hành động giá',
-          ema20: null,
-          ema50: null,
-          support: +(p * 0.965).toFixed(2),
-          resistance: +(p * 1.035).toFixed(2)
-        };
-      }
-    } catch {}
-  }
-
-  return { source: 'Chưa có feed OHLCV', price: null, trend: 'Chờ dữ liệu', ema20: null, ema50: null, support: null, resistance: null };
-}
-
-// 3. Cào tin tức địa chính trị, lịch kinh tế & BCTC qua Google News RSS miễn phí
-async function fetchNews(query, lang = 'vi') {
   try {
-    const url = lang === 'vi'
-      ? `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=vi&gl=VN&ceid=VN:vi`
-      : `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=en-US&gl=US&ceid=US:en`;
-    const xml = await (await fetch(url)).text();
-    const titles = [...xml.matchAll(/<title><!\[CDATA\[(.*?)\]\]><\/title>|<title>(.*?)<\/title>/g)]
-      .map(m => (m[1] || m[2] || '').trim())
-      .filter(t => t && !t.includes('Google News'))
-      .slice(0, 5);
-    return titles;
-  } catch { return []; }
-}
-
-// 4. Bộ xoay vòng đa API AI miễn phí (Gemini -> Groq -> OpenRouter)
-async function callAIWithRotation(prompt) {
-  const providers = [];
-
-  if (process.env.GEMINI_API_KEY) {
-    providers.push({
-      name: 'Gemini',
-      run: async () => {
-        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${process.env.GEMINI_API_KEY}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } })
-        });
-        if (!r.ok) throw new Error(`Gemini HTTP ${r.status}`);
-        const j = await r.json();
-        return j.candidates?.[0]?.content?.parts?.[0]?.text || '';
-      }
-    });
-  }
-
-  if (process.env.GROQ_API_KEY) {
-    providers.push({
-      name: 'Groq',
-      run: async () => {
-        const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.GROQ_API_KEY}` },
-          body: JSON.stringify({ model: 'llama-3.3-70b-versatile', messages: [{ role: 'user', content: prompt }], response_format: { type: 'json_object' } })
-        });
-        if (!r.ok) throw new Error(`Groq HTTP ${r.status}`);
-        const j = await r.json();
-        return j.choices?.[0]?.message?.content || '';
-      }
-    });
-  }
-
-  if (process.env.OPENROUTER_API_KEY) {
-    providers.push({
-      name: 'OpenRouter',
-      run: async () => {
-        const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}` },
-          body: JSON.stringify({ model: 'meta-llama/llama-3.3-70b-instruct:free', messages: [{ role: 'user', content: prompt }] })
-        });
-        if (!r.ok) throw new Error(`OpenRouter HTTP ${r.status}`);
-        const j = await r.json();
-        return j.choices?.[0]?.message?.content || '';
-      }
-    });
-  }
-
-  for (const p of providers) {
+    return JSON.parse(cleaned);
+  } catch {
+    const match = cleaned.match(/\{[\s\S]*\}/);
+    if (!match) return null;
     try {
-      const raw = await p.run();
-      const cleaned = raw.replace(/```json|```/g, '').trim();
-      const parsed = JSON.parse(cleaned);
-      return { provider: p.name, analysis: parsed };
-    } catch (e) {
-      console.warn(`[AI Rotate] ${p.name} lỗi hoặc hết quota:`, e.message);
+      return JSON.parse(match[0]);
+    } catch {
+      return null;
     }
   }
+}
 
-  return {
-    provider: 'Fallback (chưa có AI key hợp lệ)',
-    analysis: {
-      action: 'ĐỨNG NGOÀI',
-      confidence: 'Thấp',
-      macro_summary: 'Chưa kết nối được API AI. Vui lòng kiểm tra Secrets trên GitHub.',
-      entry_zone: 'Chờ dữ liệu',
-      stoploss: 'Chờ dữ liệu',
-      target: 'Chờ dữ liệu',
-      reasons: ['Cần cấu hình ít nhất 1 trong các key: GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY.'],
-      risks: ['Không giao dịch khi thiếu phân tích đồng bộ giữa kỹ thuật và vĩ mô.']
+async function callGemini(model, systemPrompt, userPrompt) {
+  if (!GEMINI_API_KEY) {
+    throw new Error("Thiếu GEMINI_API_KEY");
+  }
+
+  const url = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){encodeURIComponent(
+    model
+  )}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
+
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      systemInstruction: {
+        parts: [{ text: systemPrompt }],
+      },
+      contents: [
+        {
+          role: "user",
+          parts: [{ text: userPrompt }],
+        },
+      ],
+      generationConfig: {
+        temperature: 0.3,
+        responseMimeType: "application/json",
+      },
+    }),
+  });
+
+  const bodyText = await res.text();
+  if (!res.ok) {
+    throw new Error(`Gemini HTTP ${res.status}: ${bodyText.slice(0, 240)}`);
+  }
+
+  const data = JSON.parse(bodyText);
+  const rawText =
+    data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") ||
+    "";
+
+  const parsed = extractJsonObject(rawText);
+  if (!parsed) {
+    throw new Error("Gemini trả về nội dung không phải JSON hợp lệ");
+  }
+  return parsed;
+}
+
+async function callGroq(model, systemPrompt, userPrompt) {
+  if (!GROQ_API_KEY) {
+    throw new Error("Thiếu GROQ_API_KEY");
+  }
+
+  const url = "[https://api.groq.com/openai/v1/chat/completions](https://api.groq.com/openai/v1/chat/completions)";
+
+  const res = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${GROQ_API_KEY}`,
+    },
+    body: JSON.stringify({
+      model,
+      temperature: 0.3,
+      response_format: { type: "json_object" },
+      messages: [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: userPrompt },
+      ],
+    }),
+  });
+
+  const bodyText = await res.text();
+  if (!res.ok) {
+    throw new Error(`Groq HTTP ${res.status}: ${bodyText.slice(0, 240)}`);
+  }
+
+  const data = JSON.parse(bodyText);
+  const rawText = data?.choices?.[0]?.message?.content || "";
+
+  const parsed = extractJsonObject(rawText);
+  if (!parsed) {
+    throw new Error("Groq trả về nội dung không phải JSON hợp lệ");
+  }
+  return parsed;
+}
+
+async function runAiRotation(systemPrompt, userPrompt) {
+  for (const item of CANDIDATE_MODELS) {
+    try {
+      console.log(`[AI Rotate] Đang thử ${item.provider}:${item.model}...`);
+      const result =
+        item.provider === "gemini"
+          ? await callGemini(item.model, systemPrompt, userPrompt)
+          : await callGroq(item.model, systemPrompt, userPrompt);
+
+      console.log(`[AI Rotate] Thành công với ${item.provider}:${item.model}`);
+      return {
+        provider: item.provider,
+        model: item.model,
+        payload: result,
+      };
+    } catch (err) {
+      console.warn(
+        `[AI Rotate] ${item.provider}:${item.model} thất bại -> ${err.message}`
+      );
     }
-  };
+  }
+  return null;
 }
 
 async function main() {
-  const usdVnd = await fetchUsdVnd();
-  const globalMacroNews = await fetchNews('geopolitics Federal Reserve CPI interest rate market', 'en');
-  const results = {};
+  const syncedAt = getVietnamTimestamp();
+  const existingData = await readExistingData();
 
-  for (const item of SYMBOLS) {
-    const tech = await fetchTechnical(item);
-    const news = await fetchNews(item.query, item.market === 'VN' ? 'vi' : 'en');
-    const prompt = `Bạn là chuyên gia phân tích kỹ thuật và vĩ mô độc lập. Hãy phân tích mã ${item.sym} (${item.sector}) và TRẢ VỀ DUY NHẤT JSON hợp lệ (tiếng Việt) theo cấu trúc sau:
-{
-  "action": "MUA" | "BÁN" | "ĐỨNG NGOÀI",
-  "confidence": "Cao" | "Trung bình" | "Thấp",
-  "macro_summary": "Tóm tắt ngắn gọn tác động địa chính trị, lịch kinh tế, BCTC/ngành",
-  "entry_zone": "Vùng giá tham khảo",
-  "stoploss": "Mức cắt lỗ",
-  "target": "Mục tiêu",
-  "reasons": ["Lý do 1", "Lý do 2"],
-  "risks": ["Rủi ro 1", "Rủi ro 2"]
-}
-Dữ liệu đầu vào:
-- Tỷ giá USD/VND: ${usdVnd}
-- Kỹ thuật: ${JSON.stringify(tech)}
-- Tin địa chính trị / Lịch kinh tế toàn cầu: ${globalMacroNews.join(' | ')}
-- Tin liên quan mã / BCTC / Ngành: ${news.join(' | ')}`;
+  // Nếu repo bạn có sẵn file dữ liệu đầu vào (ví dụ data/macro.json), có thể đọc thêm tại đây
+  const contextPayload = {
+    syncedAt,
+    existingMacro: existingData?.macro || null,
+    existingSignals: existingData?.signals || [],
+  };
 
-    const ai = await callAIWithRotation(prompt);
-    results[item.sym] = { ...item, tech, news, aiProvider: ai.provider, ai: ai.analysis };
+  const systemPrompt = [
+    "Bạn là trợ lý phân tích thị trường chứng khoán & vĩ mô cho ứng dụng AI Stock Radar.",
+    "Luôn trả về CHỈ MỘT đối tượng JSON hợp lệ (không kèm giải thích ngoài JSON).",
+    "Cấu trúc JSON bắt buộc:",
+    '{ "macro_summary": "string ngắn gọn tiếng Việt", "market_bias": "Tích cực | Trung lập | Thận trọng", "highlights": ["string", "string", "string"] }',
+  ].join("\n");
+
+  const userPrompt = [
+    `Thời điểm đồng bộ hiện tại: ${syncedAt}`,
+    "Hãy tổng hợp góc nhìn thị trường & dòng tiền ngắn gọn bằng tiếng Việt theo đúng schema JSON yêu cầu.",
+    `Dữ liệu tham chiếu hiện có: ${JSON.stringify(contextPayload)}`,
+  ].join("\n");
+
+  const aiResult = await runAiRotation(systemPrompt, userPrompt);
+
+  if (!aiResult) {
+    console.error(
+      "[Pipeline] Tất cả model AI đều lỗi. Giữ nguyên data/latest.json hiện tại để tránh ghi đè dữ liệu lỗi."
+    );
+    process.exit(1);
   }
 
-  fs.mkdirSync(path.join(process.cwd(), 'data'), { recursive: true });
-  fs.writeFileSync('data/latest.json', JSON.stringify({ updatedAt: nowVN(), usdVnd, globalMacroNews, symbols: results }, null, 2));
-  console.log('Đã xuất data/latest.json thành công.');
+  const nextOutput = {
+    ...(existingData && typeof existingData === "object" ? existingData : {}),
+    updatedAt: syncedAt,
+    syncedAt,
+    provider: aiResult.provider,
+    model: aiResult.model,
+    analysis: aiResult.payload,
+  };
+
+  await fs.mkdir(DATA_DIR, { recursive: true });
+  await fs.writeFile(
+    OUTPUT_FILE,
+    `${JSON.stringify(nextOutput, null, 2)}\n`,
+    "utf8"
+  );
+
+  console.log(
+    `[Pipeline] Đã xuất ${path.relative(ROOT_DIR, OUTPUT_FILE)} thành công bằng ${
+      aiResult.provider
+    }:${aiResult.model} lúc ${syncedAt}`
+  );
 }
 
-main();
+main().catch((err) => {
+  console.error("[Pipeline] Lỗi nghiêm trọng:", err);
+  process.exit(1);
+});
