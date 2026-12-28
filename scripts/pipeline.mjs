@@ -68,7 +68,7 @@ async function callGemini(model, systemPrompt, userPrompt) {
   }
 
   const endpoint =
-    "[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)" +
+    "https://generativelanguage.googleapis.com/v1beta/models/https://generativelanguage.googleapis.com/v1beta/models/" +
     encodeURIComponent(model) +
     ":generateContent?key=" +
     encodeURIComponent(GEMINI_API_KEY);
@@ -115,7 +115,7 @@ async function callGroq(model, systemPrompt, userPrompt) {
     throw new Error("Thiếu GROQ_API_KEY");
   }
 
-  const endpoint = "[https://api.groq.com/openai/v1/chat/completions](https://api.groq.com/openai/v1/chat/completions)";
+  const endpoint = "https://api.groq.com/openai/v1/chat/completions/https://api.groq.com/openai/v1/chat/completions";
 
   const res = await fetch(endpoint, {
     method: "POST",
