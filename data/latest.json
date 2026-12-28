@@ -1,0 +1,198 @@
+{
+  "updatedAt": "2026-12-28 13:58:31 (GMT+7)",
+  "usdVnd": "25,920",
+  "globalMacroNews": [
+    "Why Raising Interest Rates Won’t Fix Geopolitical Inflation: UMD's Michael Faulkender on the November CPI Report | Newswise - Newswise",
+    "The USD/CAD pair consolidated slightly, with the Canadian dollar supported by geopolitical premiums in oil prices, while the Federal Reserve's decision remained the core focus. - Moomoo",
+    "Rates Spark: Geopolitics in focus ahead of US CPI - ING THINK Economic and financial analysis | ING THINK",
+    "Fed hikes rates, housing faces higher-for-longer mortgage rate risk - HousingWire",
+    "September's CPI Came in Hotter Than Expected and Geopolitical Tensions Climbed. Stocks Fell. - International Business Times"
+  ],
+  "symbols": {
+    "XAUUSD": {
+      "sym": "XAUUSD",
+      "market": "GLOBAL",
+      "sector": "Commodity",
+      "query": "gold xauusd geopolitics fed rate",
+      "tech": {
+        "source": "gold-api.com (Spot thật)",
+        "price": 3606.43,
+        "trend": "Theo dõi hành động giá",
+        "ema20": null,
+        "ema50": null,
+        "support": 3480.2,
+        "resistance": 3732.65
+      },
+      "news": [
+        "Gold Stalls Below $3,700 on Strong USD &amp; Geopolitics - TradingPedia",
+        "Gold stays weak below $3,550 as traders await US PCE data for Fed cues amid firmer USD - FXStreet",
+        "Gold holds firm as traders assess Fed outlook and geopolitical tensions - Yahoo Finance UK",
+        "Heightened expectations of U.S. rate hikes, driven by stronger-than-expected PCE data, have weighed on gold prices, with the metal oscillating around the $4,000 level. - Moomoo",
+        "Gold Climbs Toward $2,400 as Fed Moves and Tensions Stir Uncertainty - Phemex"
+      ],
+      "aiProvider": "Fallback (chưa có AI key hợp lệ)",
+      "ai": {
+        "action": "ĐỨNG NGOÀI",
+        "confidence": "Thấp",
+        "macro_summary": "Chưa kết nối được API AI. Vui lòng kiểm tra Secrets trên GitHub.",
+        "entry_zone": "Chờ dữ liệu",
+        "stoploss": "Chờ dữ liệu",
+        "target": "Chờ dữ liệu",
+        "reasons": [
+          "Cần cấu hình ít nhất 1 trong các key: GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY."
+        ],
+        "risks": [
+          "Không giao dịch khi thiếu phân tích đồng bộ giữa kỹ thuật và vĩ mô."
+        ]
+      }
+    },
+    "NVDA": {
+      "sym": "NVDA",
+      "market": "US",
+      "sector": "US/Tech",
+      "query": "NVDA Nvidia earnings semiconductor",
+      "tech": {
+        "source": "Chưa có feed OHLCV",
+        "price": null,
+        "trend": "Chờ dữ liệu",
+        "ema20": null,
+        "ema50": null,
+        "support": null,
+        "resistance": null
+      },
+      "news": [
+        "Nvidia should do the chip sector a favor and cut its guidance, analyst says as peers slash earnings estimates - CNBC",
+        "NVIDIA Falls 4% Ahead of Earnings as Elon Musk Joins Calls to Reinstate Jensen Huang; AMD Drops 6%, Taiwan Semiconductor Slides 5% - Yahoo Finance",
+        "Broadcom vs. Nvidia: Which Semiconductor Stock Is the Better AI Buy over the Next 3 Years? - The Motley Fool",
+        "Nvidia Controversy, Earnings May Propel These ETFs - ETF Database",
+        "Taiwan Semiconductor Shares Jump 4.66% After Hours - Taiwan Semiconductor (NYSE:TSM), NVIDIA (NASDAQ:NVDA - Benzinga"
+      ],
+      "aiProvider": "Fallback (chưa có AI key hợp lệ)",
+      "ai": {
+        "action": "ĐỨNG NGOÀI",
+        "confidence": "Thấp",
+        "macro_summary": "Chưa kết nối được API AI. Vui lòng kiểm tra Secrets trên GitHub.",
+        "entry_zone": "Chờ dữ liệu",
+        "stoploss": "Chờ dữ liệu",
+        "target": "Chờ dữ liệu",
+        "reasons": [
+          "Cần cấu hình ít nhất 1 trong các key: GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY."
+        ],
+        "risks": [
+          "Không giao dịch khi thiếu phân tích đồng bộ giữa kỹ thuật và vĩ mô."
+        ]
+      }
+    },
+    "VCB": {
+      "sym": "VCB",
+      "market": "VN",
+      "sector": "VN30/Ngân hàng",
+      "query": "Vietcombank VCB kết quả kinh doanh ngân hàng",
+      "tech": {
+        "source": "Chưa có feed OHLCV",
+        "price": null,
+        "trend": "Chờ dữ liệu",
+        "ema20": null,
+        "ema50": null,
+        "support": null,
+        "resistance": null
+      },
+      "news": [
+        "\"Vietcombank VCB kết quả kinh doanh ngân hàng\" - Google Tin tức",
+        "Google Tin tức",
+        "Diễn biến chưa từng thấy tại Vietcombank trong hơn một thập kỷ: Người khổng lồ đã thức giấc? - CafeF",
+        "Vietcombank được dự báo lãi kỷ lục năm 2027, CEO lần đầu mua cổ phiếu - Znews",
+        "Vietcombank dẫn đầu lợi nhuận 9 tháng, nhóm ngân hàng nhỏ tăng trưởng mạnh - Tạp chí Kinh tế - Tài chính Online"
+      ],
+      "aiProvider": "Fallback (chưa có AI key hợp lệ)",
+      "ai": {
+        "action": "ĐỨNG NGOÀI",
+        "confidence": "Thấp",
+        "macro_summary": "Chưa kết nối được API AI. Vui lòng kiểm tra Secrets trên GitHub.",
+        "entry_zone": "Chờ dữ liệu",
+        "stoploss": "Chờ dữ liệu",
+        "target": "Chờ dữ liệu",
+        "reasons": [
+          "Cần cấu hình ít nhất 1 trong các key: GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY."
+        ],
+        "risks": [
+          "Không giao dịch khi thiếu phân tích đồng bộ giữa kỹ thuật và vĩ mô."
+        ]
+      }
+    },
+    "FPT": {
+      "sym": "FPT",
+      "market": "VN",
+      "sector": "VN30/Công nghệ",
+      "query": "FPT doanh thu lợi nhuận công nghệ",
+      "tech": {
+        "source": "Chưa có feed OHLCV",
+        "price": null,
+        "trend": "Chờ dữ liệu",
+        "ema20": null,
+        "ema50": null,
+        "support": null,
+        "resistance": null
+      },
+      "news": [
+        "\"FPT doanh thu lợi nhuận công nghệ\" - Google Tin tức",
+        "Google Tin tức",
+        "Chân dung SBI Holdings, tập đoàn Nhật xem xét cùng FPT đầu tư 49% vào sàn tài sản mã hóa VIXEX - Vietstock",
+        "FPT hoàn thành 94.4% kế hoạch lợi nhuận năm sau 11 tháng, doanh thu dịch vụ AI tăng 61.7% - Báo Tiền Phong",
+        "SBI Holdings, FPT, GELEX và VIXEX hợp tác thúc đẩy công nghệ blockchain và tài chính số - 24HMoney"
+      ],
+      "aiProvider": "Fallback (chưa có AI key hợp lệ)",
+      "ai": {
+        "action": "ĐỨNG NGOÀI",
+        "confidence": "Thấp",
+        "macro_summary": "Chưa kết nối được API AI. Vui lòng kiểm tra Secrets trên GitHub.",
+        "entry_zone": "Chờ dữ liệu",
+        "stoploss": "Chờ dữ liệu",
+        "target": "Chờ dữ liệu",
+        "reasons": [
+          "Cần cấu hình ít nhất 1 trong các key: GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY."
+        ],
+        "risks": [
+          "Không giao dịch khi thiếu phân tích đồng bộ giữa kỹ thuật và vĩ mô."
+        ]
+      }
+    },
+    "HPG": {
+      "sym": "HPG",
+      "market": "VN",
+      "sector": "VN30/Thép",
+      "query": "Hòa Phát HPG thép bất động sản",
+      "tech": {
+        "source": "Chưa có feed OHLCV",
+        "price": null,
+        "trend": "Chờ dữ liệu",
+        "ema20": null,
+        "ema50": null,
+        "support": null,
+        "resistance": null
+      },
+      "news": [
+        "\"Hòa Phát HPG thép bất động sản\" - Google Tin tức",
+        "Google Tin tức",
+        "HPG:Công ty cổ phần Tập đoàn Hòa Phát (HOSE) - CafeF",
+        "Hòa phát (hpg) báo lãi lớn, p/e chỉ ~5,8 lần nhưng cổ phiếu vẫn đối mặt nguy cơ về vùng 16.000 đồng - F247.COM",
+        "Nhiều Quỹ đầu tư lớn quan tâm tiến độ Nhà máy sản xuất ray đường sắt và thép đặc biệt của Hòa Phát - HoaPhat"
+      ],
+      "aiProvider": "Fallback (chưa có AI key hợp lệ)",
+      "ai": {
+        "action": "ĐỨNG NGOÀI",
+        "confidence": "Thấp",
+        "macro_summary": "Chưa kết nối được API AI. Vui lòng kiểm tra Secrets trên GitHub.",
+        "entry_zone": "Chờ dữ liệu",
+        "stoploss": "Chờ dữ liệu",
+        "target": "Chờ dữ liệu",
+        "reasons": [
+          "Cần cấu hình ít nhất 1 trong các key: GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY."
+        ],
+        "risks": [
+          "Không giao dịch khi thiếu phân tích đồng bộ giữa kỹ thuật và vĩ mô."
+        ]
+      }
+    }
+  }
+}
