@@ -60,6 +60,14 @@
           <h3 class="font-semibold">(b) Bảng phân tích vĩ mô</h3>
           <span id="macroSourceBadge" class="text-xs px-2 py-0.5 rounded bg-slate-800 text-sky-300">Đang kiểm tra nguồn...</span>
         </div>
+        <div id="aiSummaryBox" class="rounded border border-sky-900/60 bg-sky-950/25 p-3 text-xs space-y-1.5 hidden">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold text-sky-300">Bản tin AI tổng hợp</span>
+            <span id="aiBiasTag" class="px-2 py-0.5 rounded bg-slate-800 text-slate-200 text-[11px]"></span>
+          </div>
+          <p id="aiMacroSummary" class="text-slate-200 leading-relaxed"></p>
+          <ul id="aiHighlightsList" class="list-disc list-inside text-slate-300 space-y-0.5"></ul>
+        </div>
         <div id="macroGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm"></div>
         <div id="macroSectorNote" class="rounded border border-slate-800 bg-slate-950/70 p-3 text-xs text-slate-300"></div>
         <div id="macroTimestamp" class="text-[11px] text-slate-400">Mốc vĩ mô: --</div>
@@ -108,7 +116,7 @@
       VNINDEX: { trendScore: 0, trend: 'Sideway', mom: 'RSI 50 · MACD trung tính', vol: '0.85x TB', levels: 'HT 1245 / KC 1295', rsi: 50 }
     };
     const fallbackMacro = {
-      updatedAt: 'Mẫu cục bộ (chưa có ./data/macro.json)',
+      updatedAt: 'Mẫu cục bộ (chưa có ./data/latest.json)',
       regions: {
         VN: {
           rate: { label: 'Lãi suất điều hành', value: '4.50%', delta: 'Ổn định', pressure: 0 },
@@ -138,6 +146,7 @@
     const tfMap = { '15m': '15', '1H': '60', '4H': '240', '1D': 'D' };
 
     let macroData = fallbackMacro;
+    let latestAnalysis = null;
     let macroSourceType = 'Mẫu/cục bộ';
     let autoTimer = null;
 
@@ -160,18 +169,62 @@
       return 'Chỉ số';
     }
 
+    function applyJsonPayload(json, sourceLabel) {
+      if (!json || typeof json !== 'object') return false;
+      const syncStamp = json.syncedAt || json.updatedAt || '';
+      if (syncStamp) state.updatedAt = syncStamp;
+
+      if (json.analysis && typeof json.analysis === 'object') {
+        const bias = json.analysis.market_bias || 'Trung lập';
+        const biasPressure = bias.includes('Tích cực') ? 1 : bias.includes('Thận trọng') || bias.includes('Giảm') ? -1 : 0;
+        latestAnalysis = {
+          macro_summary: json.analysis.macro_summary || '',
+          market_bias: bias,
+          highlights: Array.isArray(json.analysis.highlights) ? json.analysis.highlights : [],
+          provider: json.provider || '',
+          model: json.model || '',
+          pressure: biasPressure
+        };
+      }
+
+      if (json.regions) {
+        macroData = {
+          ...fallbackMacro,
+          ...json,
+          updatedAt: syncStamp || json.updatedAt || fallbackMacro.updatedAt,
+          regions: { ...fallbackMacro.regions, ...json.regions },
+          sectors: { ...fallbackMacro.sectors, ...(json.sectors || {}) }
+        };
+      } else if (syncStamp) {
+        macroData = {
+          ...fallbackMacro,
+          updatedAt: syncStamp
+        };
+      }
+
+      const modelInfo = json.provider && json.model ? ` · ${json.provider}:${json.model}` : '';
+      macroSourceType = `${sourceLabel}${modelInfo}`;
+      return true;
+    }
+
     async function loadMacroJson() {
-      try {
-        const res = await fetch('./data/macro.json', { cache: 'no-store' });
-        if (!res.ok) throw new Error('no-json');
-        const json = await res.json();
-        if (json && json.regions) {
-          macroData = { ...fallbackMacro, ...json, regions: { ...fallbackMacro.regions, ...json.regions }, sectors: { ...fallbackMacro.sectors, ...(json.sectors || {}) } };
-          macroSourceType = 'Đã đồng bộ từ file định kỳ (./data/macro.json)';
-          return;
-        }
-      } catch (_) {}
-      macroSourceType = navigator.onLine ? 'Mẫu/cục bộ (chưa có ./data/macro.json)' : 'Ngoại tuyến · Fallback cục bộ';
+      const candidates = [
+        { url: './data/latest.json', label: 'Đồng bộ từ ./data/latest.json' },
+        { url: './data/macro.json', label: 'Đồng bộ từ ./data/macro.json' }
+      ];
+
+      for (const c of candidates) {
+        try {
+          const res = await fetch(`${c.url}?t=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) continue;
+          const json = await res.json();
+          if (applyJsonPayload(json, c.label)) return;
+        } catch (_) {}
+      }
+
+      macroSourceType = navigator.onLine
+        ? 'Mẫu/cục bộ (chưa đọc được ./data/latest.json)'
+        : 'Ngoại tuyến · Fallback cục bộ';
     }
 
     function getTvSymbol(item) {
@@ -280,7 +333,20 @@
       return data;
     }
 
+    function renderAiBox() {
+      const box = document.getElementById('aiSummaryBox');
+      if (!latestAnalysis || (!latestAnalysis.macro_summary && !latestAnalysis.highlights.length)) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      document.getElementById('aiBiasTag').textContent = `Nhận định: ${latestAnalysis.market_bias}`;
+      document.getElementById('aiMacroSummary').textContent = latestAnalysis.macro_summary || 'Chưa có đoạn tóm tắt.';
+      document.getElementById('aiHighlightsList').innerHTML = latestAnalysis.highlights.map(h => `<li>${h}</li>`).join('');
+    }
+
     function renderMacroAndAlignment(item, ind) {
+      renderAiBox();
       const regionKey = getRegionKey(item);
       const region = macroData.regions[regionKey] || fallbackMacro.regions.VN;
       const sectorKey = getSectorKey(item);
@@ -296,14 +362,17 @@
         </div>
       `).join('');
       document.getElementById('macroSectorNote').textContent = sector.note;
-      document.getElementById('macroTimestamp').textContent = `Mốc vĩ mô: ${macroData.updatedAt || 'Chưa rõ'} · Giao diện đồng bộ: ${state.updatedAt || '--:--:-- (GMT+7)'}`;
+      document.getElementById('macroTimestamp').textContent = `Mốc vĩ mô: ${macroData.updatedAt || state.updatedAt || 'Chưa rõ'} · Giao diện đồng bộ: ${state.updatedAt || '--:--:-- (GMT+7)'}`;
 
-      const macroScore = (region.rate.pressure || 0) + (region.fx.pressure || 0) + (region.cpi.pressure || 0) + (sector.pressure || 0);
+      const baseMacroScore = (region.rate.pressure || 0) + (region.fx.pressure || 0) + (region.cpi.pressure || 0) + (sector.pressure || 0);
+      const macroScore = latestAnalysis ? baseMacroScore + latestAnalysis.pressure : baseMacroScore;
       const techScore = ind.trendScore || 0;
 
       let label = 'Chờ xác nhận';
       let badgeClass = 'bg-slate-800 text-slate-200 border-slate-600';
-      let summary = 'Dữ liệu kỹ thuật và vĩ mô chưa đủ rõ ràng để kết luận đồng thuận.';
+      let summary = latestAnalysis && latestAnalysis.macro_summary
+        ? latestAnalysis.macro_summary
+        : 'Dữ liệu kỹ thuật và vĩ mô chưa đủ rõ ràng để kết luận đồng thuận.';
 
       if (ind.rsi === null) {
         label = 'Chờ xác nhận';
@@ -352,7 +421,7 @@
       const cur = state.items.find(x => x.sym === state.active) || state.items[0];
       state.active = cur ? cur.sym : '';
       document.getElementById('activeTitle').textContent = `${state.active || 'Chưa chọn'} · ${state.tf}`;
-      document.getElementById('statusBadge').textContent = `${macroSourceType.split(' (')[0]} · Cập nhật: ${state.updatedAt || '--:--:-- (GMT+7)'}`;
+      document.getElementById('statusBadge').textContent = `${macroSourceType} · Cập nhật: ${state.updatedAt || '--:--:-- (GMT+7)'}`;
 
       const ul = document.getElementById('watchlist');
       ul.innerHTML = '';
@@ -377,7 +446,6 @@
       if (state.autoRefresh) {
         autoTimer = setInterval(async () => {
           await loadMacroJson();
-          state.updatedAt = nowGMT7();
           save();
           render();
         }, 5 * 60 * 1000);
@@ -402,7 +470,7 @@
     document.getElementById('tfSelect').onchange = (e) => { state.tf = e.target.value; save(); render(); };
     document.getElementById('refreshBtn').onclick = async () => {
       await loadMacroJson();
-      state.updatedAt = nowGMT7();
+      if (!state.updatedAt) state.updatedAt = nowGMT7();
       save(); render();
     };
     document.getElementById('autoRefreshToggle').onchange = (e) => {
@@ -414,6 +482,7 @@
     (async () => {
       await loadMacroJson();
       if (!state.updatedAt) state.updatedAt = nowGMT7();
+      save();
       setupAutoRefresh();
       render();
     })();
