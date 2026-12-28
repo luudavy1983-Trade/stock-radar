@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trạm Phân Tích Kỹ Thuật & Vĩ Mô - Ticket 1</title>
+  <title>Trạm Phân Tích Kỹ Thuật & Vĩ Mô - Ticket 2</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: 'class' };</script>
 </head>
@@ -37,14 +37,22 @@
     </aside>
 
     <main class="md:col-span-9 p-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <section class="lg:col-span-2 rounded border border-slate-800 p-4 bg-slate-900/60">
-        <h3 class="font-semibold">(a) Biểu đồ kỹ thuật — <span id="activeTitle">VCB · 1D</span></h3>
-        <p class="text-xs text-slate-400 mt-1">Khung giữ chỗ cho Ticket 2 (chưa gắn biểu đồ/chỉ báo chi tiết).</p>
+      <section class="lg:col-span-2 rounded border border-slate-800 p-4 bg-slate-900/60 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-semibold">(a) Biểu đồ kỹ thuật — <span id="activeTitle">VCB · 1D</span></h3>
+          <span id="dataModeBadge" class="text-xs px-2 py-0.5 rounded bg-amber-950/60 text-amber-300 border border-amber-700/40">Dữ liệu EOD/Fallback</span>
+        </div>
+
+        <div id="tvContainer" class="w-full h-[380px] rounded border border-slate-800 overflow-hidden bg-slate-950"></div>
+
+        <div id="indicatorGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm"></div>
       </section>
+
       <section class="rounded border border-slate-800 p-4 bg-slate-900/60">
         <h3 class="font-semibold">(b) Bảng vĩ mô realtime</h3>
         <p class="text-xs text-slate-400 mt-1">Khung giữ chỗ cho Ticket 3 (lãi suất, tỷ giá, lạm phát, ngành).</p>
       </section>
+
       <section class="rounded border border-slate-800 p-4 bg-slate-900/60">
         <h3 class="font-semibold">(c) Đối chiếu Kỹ thuật vs Vĩ mô</h3>
         <p class="text-xs text-slate-400 mt-1">Khung giữ chỗ cho Ticket 3 (không có ô nhập khuyến nghị broker).</p>
@@ -59,15 +67,88 @@
   <script>
     const KEY = 'stock_radar_t1_v1';
     const defaults = [
-      { sym: 'VCB', sector: 'VN30/Ngân hàng' }, { sym: 'FPT', sector: 'VN30/Công nghệ' },
-      { sym: 'HPG', sector: 'VN30/Thép' }, { sym: 'NVDA', sector: 'US/Tech' },
-      { sym: 'XAUUSD', sector: 'Commodity' }, { sym: 'VNINDEX', sector: 'Chỉ số' }
+      { sym: 'VCB', sector: 'VN30/Ngân hàng', tv: 'HOSE:VCB' },
+      { sym: 'FPT', sector: 'VN30/Công nghệ', tv: 'HOSE:FPT' },
+      { sym: 'HPG', sector: 'VN30/Thép', tv: 'HOSE:HPG' },
+      { sym: 'NVDA', sector: 'US/Tech', tv: 'NASDAQ:NVDA' },
+      { sym: 'XAUUSD', sector: 'Commodity', tv: 'OANDA:XAUUSD' },
+      { sym: 'VNINDEX', sector: 'Chỉ số', tv: 'HOSE:VNINDEX' }
     ];
+    const fallbackIndicators = {
+      VCB: { trend: 'Sideway', mom: 'RSI 52 · MACD phẳng', vol: '0.9x TB', levels: 'HT 88.0 / KC 94.5' },
+      FPT: { trend: 'Tăng', mom: 'RSI 63 · MACD dương', vol: '1.3x TB', levels: 'HT 128.0 / KC 140.0' },
+      HPG: { trend: 'Giảm', mom: 'RSI 39 · MACD âm', vol: '1.1x TB', levels: 'HT 24.8 / KC 27.5' },
+      NVDA: { trend: 'Tăng', mom: 'RSI 61 · MACD dương', vol: '1.2x TB', levels: 'HT 126.0 / KC 145.0' },
+      XAUUSD: { trend: 'Tăng', mom: 'RSI 65 · MACD dương', vol: '1.4x TB', levels: 'HT 2580 / KC 2720' },
+      VNINDEX: { trend: 'Sideway', mom: 'RSI 50 · MACD trung tính', vol: '0.85x TB', levels: 'HT 1245 / KC 1295' }
+    };
+    const tfMap = { '15m': '15', '1H': '60', '4H': '240', '1D': 'D' };
+
     let state = JSON.parse(localStorage.getItem(KEY) || 'null') || {
       items: defaults, active: 'VCB', tf: '1D', dark: true, updatedAt: ''
     };
     const save = () => localStorage.setItem(KEY, JSON.stringify(state));
     const nowGMT7 = () => new Date().toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false }) + ' (GMT+7)';
+
+    function getTvSymbol(item) {
+      if (item.tv) return item.tv;
+      if (item.sym.includes(':')) return item.sym;
+      if (/^[A-Z]{3}$/.test(item.sym)) return `HOSE:${item.sym}`;
+      return item.sym;
+    }
+
+    function renderChart(item) {
+      const box = document.getElementById('tvContainer');
+      const badge = document.getElementById('dataModeBadge');
+      const symbol = getTvSymbol(item);
+      const interval = tfMap[state.tf] || 'D';
+      const theme = state.dark ? 'dark' : 'light';
+
+      if (!navigator.onLine) {
+        badge.textContent = 'Ngoại tuyến · Fallback cục bộ';
+        box.innerHTML = `<div class="h-full flex flex-col items-center justify-center p-4 text-center text-sm text-amber-300">
+          <p class="font-semibold">Không thể tải widget biểu đồ trực tuyến</p>
+          <p class="text-xs text-slate-400 mt-1">Đang hiển thị chỉ báo dự phòng cho ${item.sym} (${state.tf}).</p>
+        </div>`;
+        return;
+      }
+
+      badge.textContent = 'Widget TradingView · Có thể trễ theo sàn';
+      const config = encodeURIComponent(JSON.stringify({
+        autosize: true,
+        symbol,
+        interval,
+        timezone: 'Asia/Ho_Chi_Minh',
+        theme,
+        style: '1',
+        locale: 'vi_VN',
+        allow_symbol_change: false,
+        hide_side_toolbar: false
+      }));
+      box.innerHTML = `<iframe src="https://s.tradingview.com/widgetembed/?frameElementId=tv_frame&symbol=${encodeURIComponent(symbol)}&interval=${interval}&hidesidetoolbar=0&symboledit=0&saveimage=0&toolbarbg=${state.dark ? '0f172a' : 'f8fafc'}&theme=${theme}&style=1&timezone=Asia%2FHo_Chi_Minh&studies=%5B%5D&utm_source=github.io&utm_medium=widget&utm_campaign=chart&config=${config}" class="w-full h-full border-0" loading="lazy"></iframe>`;
+    }
+
+    function renderIndicators(item) {
+      const data = fallbackIndicators[item.sym] || {
+        trend: 'Chưa có mẫu',
+        mom: 'Cần bổ sung indicators.json',
+        vol: 'N/A',
+        levels: 'Chưa thiết lập'
+      };
+      const cards = [
+        ['Xu hướng (EMA/MA)', data.trend],
+        ['Động lượng', data.mom],
+        ['Khối lượng', data.vol],
+        ['Hỗ trợ / Kháng cự', data.levels]
+      ];
+      document.getElementById('indicatorGrid').innerHTML = cards.map(([k, v]) => `
+        <div class="rounded border border-slate-800 bg-slate-950/70 p-3">
+          <div class="text-xs text-slate-400">${k}</div>
+          <div class="font-semibold mt-1 text-slate-100">${v}</div>
+        </div>
+      `).join('');
+    }
+
     function render() {
       document.documentElement.classList.toggle('dark', state.dark);
       document.getElementById('tfSelect').value = state.tf;
@@ -75,6 +156,7 @@
       state.active = cur ? cur.sym : '';
       document.getElementById('activeTitle').textContent = `${state.active || 'Chưa chọn'} · ${state.tf}`;
       document.getElementById('statusBadge').textContent = `Nguồn mẫu/cục bộ · Cập nhật: ${state.updatedAt || '--:--:-- (GMT+7)'}`;
+
       const ul = document.getElementById('watchlist');
       ul.innerHTML = '';
       state.items.forEach(item => {
@@ -85,14 +167,23 @@
         li.children[1].onclick = () => { state.items = state.items.filter(x => x.sym !== item.sym); save(); render(); };
         ul.appendChild(li);
       });
+
+      if (cur) {
+        renderChart(cur);
+        renderIndicators(cur);
+      }
     }
+
     document.getElementById('addBtn').onclick = () => {
       const sym = document.getElementById('newSymbol').value.trim().toUpperCase();
       const sector = document.getElementById('newSector').value.trim() || 'Tùy chỉnh';
       if (!sym) return;
       if (!state.items.some(x => x.sym === sym)) state.items.unshift({ sym, sector });
-      state.active = sym; document.getElementById('newSymbol').value = ''; document.getElementById('newSector').value = '';
-      save(); render();
+      state.active = sym;
+      document.getElementById('newSymbol').value = '';
+      document.getElementById('newSector').value = '';
+      save();
+      render();
     };
     document.getElementById('searchInput').oninput = (e) => {
       const q = e.target.value.trim().toUpperCase();
