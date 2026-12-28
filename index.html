@@ -40,7 +40,10 @@
       <section class="lg:col-span-2 rounded border border-slate-800 p-4 bg-slate-900/60 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="font-semibold">(a) Biểu đồ kỹ thuật — <span id="activeTitle">VCB · 1D</span></h3>
-          <span id="dataModeBadge" class="text-xs px-2 py-0.5 rounded bg-amber-950/60 text-amber-300 border border-amber-700/40">Dữ liệu EOD/Fallback</span>
+          <div class="flex items-center gap-2">
+            <span id="dataModeBadge" class="text-xs px-2 py-0.5 rounded bg-amber-950/60 text-amber-300 border border-amber-700/40">Dữ liệu EOD/Fallback</span>
+            <a id="tvExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="text-xs px-2 py-0.5 rounded border border-slate-700 text-sky-300 hover:bg-slate-800">Mở TradingView</a>
+          </div>
         </div>
 
         <div id="tvContainer" class="w-full h-[380px] rounded border border-slate-800 overflow-hidden bg-slate-950"></div>
@@ -67,12 +70,12 @@
   <script>
     const KEY = 'stock_radar_t1_v1';
     const defaults = [
-      { sym: 'VCB', sector: 'VN30/Ngân hàng', tv: 'HOSE:VCB' },
-      { sym: 'FPT', sector: 'VN30/Công nghệ', tv: 'HOSE:FPT' },
-      { sym: 'HPG', sector: 'VN30/Thép', tv: 'HOSE:HPG' },
-      { sym: 'NVDA', sector: 'US/Tech', tv: 'NASDAQ:NVDA' },
-      { sym: 'XAUUSD', sector: 'Commodity', tv: 'OANDA:XAUUSD' },
-      { sym: 'VNINDEX', sector: 'Chỉ số', tv: 'HOSE:VNINDEX' }
+      { sym: 'VCB', sector: 'VN30/Ngân hàng', tv: 'HOSE:VCB', embedSupported: false },
+      { sym: 'FPT', sector: 'VN30/Công nghệ', tv: 'HOSE:FPT', embedSupported: false },
+      { sym: 'HPG', sector: 'VN30/Thép', tv: 'HOSE:HPG', embedSupported: false },
+      { sym: 'NVDA', sector: 'US/Tech', tv: 'NASDAQ:NVDA', embedSupported: true },
+      { sym: 'XAUUSD', sector: 'Commodity', tv: 'OANDA:XAUUSD', embedSupported: true },
+      { sym: 'VNINDEX', sector: 'Chỉ số', tv: 'HOSE:VNINDEX', embedSupported: false }
     ];
     const fallbackIndicators = {
       VCB: { trend: 'Sideway', mom: 'RSI 52 · MACD phẳng', vol: '0.9x TB', levels: 'HT 88.0 / KC 94.5' },
@@ -97,43 +100,89 @@
       return item.sym;
     }
 
+    function isEmbedSupported(item) {
+      if (typeof item.embedSupported === 'boolean') return item.embedSupported;
+      const sym = getTvSymbol(item);
+      return !sym.startsWith('HOSE:') && !sym.startsWith('HNX:') && !sym.startsWith('UPCOM:');
+    }
+
+    function drawFallbackCandles(canvas, sym, tf, isDark) {
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.clientWidth || 800;
+      const h = canvas.height = canvas.clientHeight || 380;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = isDark ? '#020617' : '#f8fafc';
+      ctx.fillRect(0, 0, w, h);
+
+      let seed = sym.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0) + tf.charCodeAt(0);
+      const rand = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+
+      const count = 42;
+      let price = 100 + (seed % 50);
+      const candles = [];
+      for (let i = 0; i < count; i++) {
+        const open = price;
+        const delta = (rand() - 0.48) * 6;
+        const close = Math.max(20, open + delta);
+        const high = Math.max(open, close) + rand() * 3;
+        const low = Math.min(open, close) - rand() * 3;
+        candles.push({ open, close, high, low });
+        price = close;
+      }
+
+      const maxV = Math.max(...candles.map(c => c.high));
+      const minV = Math.min(...candles.map(c => c.low));
+      const pad = 28;
+      const stepX = (w - pad * 2) / count;
+      const mapY = (v) => pad + (1 - (v - minV) / Math.max(1, maxV - minV)) * (h - pad * 2);
+
+      ctx.strokeStyle = isDark ? '#1e293b' : '#e2e8f0';
+      for (let i = 0; i <= 4; i++) {
+        const y = pad + (i / 4) * (h - pad * 2);
+        ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(w - pad, y); ctx.stroke();
+      }
+
+      candles.forEach((c, i) => {
+        const x = pad + i * stepX + stepX * 0.5;
+        const up = c.close >= c.open;
+        ctx.strokeStyle = up ? '#10b981' : '#f43f5e';
+        ctx.fillStyle = up ? '#10b981' : '#f43f5e';
+        ctx.beginPath(); ctx.moveTo(x, mapY(c.high)); ctx.lineTo(x, mapY(c.low)); ctx.stroke();
+        const yOpen = mapY(c.open), yClose = mapY(c.close);
+        ctx.fillRect(x - stepX * 0.28, Math.min(yOpen, yClose), Math.max(2, stepX * 0.56), Math.max(2, Math.abs(yClose - yOpen)));
+      });
+
+      ctx.fillStyle = isDark ? '#94a3b8' : '#475569';
+      ctx.font = '12px sans-serif';
+      ctx.fillText(`Biểu đồ mô phỏng/fallback cho ${sym} (${tf}) — TradingView chặn nhúng mã sàn VN`, 14, 18);
+    }
+
     function renderChart(item) {
       const box = document.getElementById('tvContainer');
       const badge = document.getElementById('dataModeBadge');
+      const extLink = document.getElementById('tvExternalLink');
       const symbol = getTvSymbol(item);
       const interval = tfMap[state.tf] || 'D';
       const theme = state.dark ? 'dark' : 'light';
+      extLink.href = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(symbol)}`;
 
-      if (!navigator.onLine) {
-        badge.textContent = 'Ngoại tuyến · Fallback cục bộ';
-        box.innerHTML = `<div class="h-full flex flex-col items-center justify-center p-4 text-center text-sm text-amber-300">
-          <p class="font-semibold">Không thể tải widget biểu đồ trực tuyến</p>
-          <p class="text-xs text-slate-400 mt-1">Đang hiển thị chỉ báo dự phòng cho ${item.sym} (${state.tf}).</p>
-        </div>`;
+      if (!navigator.onLine || !isEmbedSupported(item)) {
+        badge.textContent = !navigator.onLine ? 'Ngoại tuyến · Fallback cục bộ' : 'Fallback biểu đồ (sàn VN không hỗ trợ nhúng)';
+        box.innerHTML = '<canvas id="fallbackCanvas" class="w-full h-full block"></canvas>';
+        drawFallbackCandles(document.getElementById('fallbackCanvas'), item.sym, state.tf, state.dark);
         return;
       }
 
       badge.textContent = 'Widget TradingView · Có thể trễ theo sàn';
       const config = encodeURIComponent(JSON.stringify({
-        autosize: true,
-        symbol,
-        interval,
-        timezone: 'Asia/Ho_Chi_Minh',
-        theme,
-        style: '1',
-        locale: 'vi_VN',
-        allow_symbol_change: false,
-        hide_side_toolbar: false
+        autosize: true, symbol, interval, timezone: 'Asia/Ho_Chi_Minh', theme, style: '1', locale: 'vi_VN', allow_symbol_change: false
       }));
       box.innerHTML = `<iframe src="https://s.tradingview.com/widgetembed/?frameElementId=tv_frame&symbol=${encodeURIComponent(symbol)}&interval=${interval}&hidesidetoolbar=0&symboledit=0&saveimage=0&toolbarbg=${state.dark ? '0f172a' : 'f8fafc'}&theme=${theme}&style=1&timezone=Asia%2FHo_Chi_Minh&studies=%5B%5D&utm_source=github.io&utm_medium=widget&utm_campaign=chart&config=${config}" class="w-full h-full border-0" loading="lazy"></iframe>`;
     }
 
     function renderIndicators(item) {
       const data = fallbackIndicators[item.sym] || {
-        trend: 'Chưa có mẫu',
-        mom: 'Cần bổ sung indicators.json',
-        vol: 'N/A',
-        levels: 'Chưa thiết lập'
+        trend: 'Chưa có mẫu', mom: 'Cần bổ sung indicators.json', vol: 'N/A', levels: 'Chưa thiết lập'
       };
       const cards = [
         ['Xu hướng (EMA/MA)', data.trend],
@@ -168,10 +217,7 @@
         ul.appendChild(li);
       });
 
-      if (cur) {
-        renderChart(cur);
-        renderIndicators(cur);
-      }
+      if (cur) { renderChart(cur); renderIndicators(cur); }
     }
 
     document.getElementById('addBtn').onclick = () => {
@@ -182,8 +228,7 @@
       state.active = sym;
       document.getElementById('newSymbol').value = '';
       document.getElementById('newSector').value = '';
-      save();
-      render();
+      save(); render();
     };
     document.getElementById('searchInput').oninput = (e) => {
       const q = e.target.value.trim().toUpperCase();
