@@ -5,10 +5,9 @@ const ROOT_DIR = process.cwd();
 const DATA_DIR = path.join(ROOT_DIR, "data");
 const OUTPUT_FILE = path.join(DATA_DIR, "latest.json");
 
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY?.trim() || "";
-const GROQ_API_KEY = process.env.GROQ_API_KEY?.trim() || "";
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY ? process.env.GEMINI_API_KEY.trim() : "";
+const GROQ_API_KEY = process.env.GROQ_API_KEY ? process.env.GROQ_API_KEY.trim() : "";
 
-// Danh sách model ưu tiên: Gemini -> Groq
 const CANDIDATE_MODELS = [
   { provider: "gemini", model: "gemini-3.1-flash-lite" },
   { provider: "gemini", model: "gemini-4-hydrogen" },
@@ -30,7 +29,7 @@ function getVietnamTimestamp() {
     second: "2-digit",
     hour12: false,
   });
-  return `${formatter.format(now)} (GMT+7)`;
+  return formatter.format(now) + " (GMT+7)";
 }
 
 async function readExistingData() {
@@ -68,11 +67,13 @@ async function callGemini(model, systemPrompt, userPrompt) {
     throw new Error("Thiếu GEMINI_API_KEY");
   }
 
-  const url = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){encodeURIComponent(
-    model
-  )}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
+  const endpoint =
+    "[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)" +
+    encodeURIComponent(model) +
+    ":generateContent?key=" +
+    encodeURIComponent(GEMINI_API_KEY);
 
-  const res = await fetch(url, {
+  const res = await fetch(endpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -94,13 +95,13 @@ async function callGemini(model, systemPrompt, userPrompt) {
 
   const bodyText = await res.text();
   if (!res.ok) {
-    throw new Error(`Gemini HTTP ${res.status}: ${bodyText.slice(0, 240)}`);
+    throw new Error("Gemini HTTP " + res.status + ": " + bodyText.slice(0, 240));
   }
 
   const data = JSON.parse(bodyText);
-  const rawText =
-    data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") ||
-    "";
+  const rawText = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
+    ? data.candidates[0].content.parts.map((p) => p.text || "").join("")
+    : "";
 
   const parsed = extractJsonObject(rawText);
   if (!parsed) {
@@ -114,13 +115,13 @@ async function callGroq(model, systemPrompt, userPrompt) {
     throw new Error("Thiếu GROQ_API_KEY");
   }
 
-  const url = "[https://api.groq.com/openai/v1/chat/completions](https://api.groq.com/openai/v1/chat/completions)";
+  const endpoint = "[https://api.groq.com/openai/v1/chat/completions](https://api.groq.com/openai/v1/chat/completions)";
 
-  const res = await fetch(url, {
+  const res = await fetch(endpoint, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${GROQ_API_KEY}`,
+      Authorization: "Bearer " + GROQ_API_KEY,
     },
     body: JSON.stringify({
       model,
@@ -135,11 +136,13 @@ async function callGroq(model, systemPrompt, userPrompt) {
 
   const bodyText = await res.text();
   if (!res.ok) {
-    throw new Error(`Groq HTTP ${res.status}: ${bodyText.slice(0, 240)}`);
+    throw new Error("Groq HTTP " + res.status + ": " + bodyText.slice(0, 240));
   }
 
   const data = JSON.parse(bodyText);
-  const rawText = data?.choices?.[0]?.message?.content || "";
+  const rawText = data && data.choices && data.choices[0] && data.choices[0].message
+    ? data.choices[0].message.content || ""
+    : "";
 
   const parsed = extractJsonObject(rawText);
   if (!parsed) {
@@ -151,13 +154,13 @@ async function callGroq(model, systemPrompt, userPrompt) {
 async function runAiRotation(systemPrompt, userPrompt) {
   for (const item of CANDIDATE_MODELS) {
     try {
-      console.log(`[AI Rotate] Đang thử ${item.provider}:${item.model}...`);
+      console.log("[AI Rotate] Đang thử " + item.provider + ":" + item.model + "...");
       const result =
         item.provider === "gemini"
           ? await callGemini(item.model, systemPrompt, userPrompt)
           : await callGroq(item.model, systemPrompt, userPrompt);
 
-      console.log(`[AI Rotate] Thành công với ${item.provider}:${item.model}`);
+      console.log("[AI Rotate] Thành công với " + item.provider + ":" + item.model);
       return {
         provider: item.provider,
         model: item.model,
@@ -165,7 +168,7 @@ async function runAiRotation(systemPrompt, userPrompt) {
       };
     } catch (err) {
       console.warn(
-        `[AI Rotate] ${item.provider}:${item.model} thất bại -> ${err.message}`
+        "[AI Rotate] " + item.provider + ":" + item.model + " thất bại -> " + err.message
       );
     }
   }
@@ -176,11 +179,10 @@ async function main() {
   const syncedAt = getVietnamTimestamp();
   const existingData = await readExistingData();
 
-  // Nếu repo bạn có sẵn file dữ liệu đầu vào (ví dụ data/macro.json), có thể đọc thêm tại đây
   const contextPayload = {
     syncedAt,
-    existingMacro: existingData?.macro || null,
-    existingSignals: existingData?.signals || [],
+    existingMacro: existingData && existingData.macro ? existingData.macro : null,
+    existingSignals: existingData && existingData.signals ? existingData.signals : [],
   };
 
   const systemPrompt = [
@@ -191,9 +193,9 @@ async function main() {
   ].join("\n");
 
   const userPrompt = [
-    `Thời điểm đồng bộ hiện tại: ${syncedAt}`,
+    "Thời điểm đồng bộ hiện tại: " + syncedAt,
     "Hãy tổng hợp góc nhìn thị trường & dòng tiền ngắn gọn bằng tiếng Việt theo đúng schema JSON yêu cầu.",
-    `Dữ liệu tham chiếu hiện có: ${JSON.stringify(contextPayload)}`,
+    "Dữ liệu tham chiếu hiện có: " + JSON.stringify(contextPayload),
   ].join("\n");
 
   const aiResult = await runAiRotation(systemPrompt, userPrompt);
@@ -217,14 +219,19 @@ async function main() {
   await fs.mkdir(DATA_DIR, { recursive: true });
   await fs.writeFile(
     OUTPUT_FILE,
-    `${JSON.stringify(nextOutput, null, 2)}\n`,
+    JSON.stringify(nextOutput, null, 2) + "\n",
     "utf8"
   );
 
   console.log(
-    `[Pipeline] Đã xuất ${path.relative(ROOT_DIR, OUTPUT_FILE)} thành công bằng ${
-      aiResult.provider
-    }:${aiResult.model} lúc ${syncedAt}`
+    "[Pipeline] Đã xuất " +
+      path.relative(ROOT_DIR, OUTPUT_FILE) +
+      " thành công bằng " +
+      aiResult.provider +
+      ":" +
+      aiResult.model +
+      " lúc " +
+      syncedAt
   );
 }
 
