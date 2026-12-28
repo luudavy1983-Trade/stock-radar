@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trạm Phân Tích Kỹ Thuật & Vĩ Mô - Ticket 2</title>
+  <title>Trạm Phân Tích Kỹ Thuật & Vĩ Mô - Ticket 3</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: 'class' };</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-    <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center gap-2">
       <input id="searchInput" type="text" placeholder="Tìm mã (VD: FPT, NVDA)..." class="px-3 py-1.5 rounded bg-slate-900 border border-slate-700 text-sm" />
       <select id="tfSelect" class="px-2.5 py-1.5 rounded bg-slate-900 border border-slate-700 text-sm">
         <option value="15m">15m</option>
@@ -18,6 +18,10 @@
         <option value="1D" selected>1D</option>
       </select>
       <button id="refreshBtn" class="px-3 py-1.5 rounded bg-emerald-600 text-white text-sm">Làm mới thủ công</button>
+      <label class="flex items-center gap-1.5 text-xs text-slate-300 px-2 py-1 rounded border border-slate-800 bg-slate-900/70 cursor-pointer">
+        <input id="autoRefreshToggle" type="checkbox" class="accent-emerald-500" />
+        <span>Tự động (5 phút)</span>
+      </label>
     </div>
     <div class="flex items-center gap-2 text-xs">
       <span id="statusBadge" class="px-2.5 py-1 rounded bg-slate-800 text-emerald-300">Nguồn mẫu/cục bộ · Cập nhật: --:--:-- (GMT+7)</span>
@@ -51,14 +55,32 @@
         <div id="indicatorGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm"></div>
       </section>
 
-      <section class="rounded border border-slate-800 p-4 bg-slate-900/60">
-        <h3 class="font-semibold">(b) Bảng vĩ mô realtime</h3>
-        <p class="text-xs text-slate-400 mt-1">Khung giữ chỗ cho Ticket 3 (lãi suất, tỷ giá, lạm phát, ngành).</p>
+      <section class="rounded border border-slate-800 p-4 bg-slate-900/60 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-semibold">(b) Bảng phân tích vĩ mô</h3>
+          <span id="macroSourceBadge" class="text-xs px-2 py-0.5 rounded bg-slate-800 text-sky-300">Đang kiểm tra nguồn...</span>
+        </div>
+        <div id="macroGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm"></div>
+        <div id="macroSectorNote" class="rounded border border-slate-800 bg-slate-950/70 p-3 text-xs text-slate-300"></div>
+        <div id="macroTimestamp" class="text-[11px] text-slate-400">Mốc vĩ mô: --</div>
       </section>
 
-      <section class="rounded border border-slate-800 p-4 bg-slate-900/60">
-        <h3 class="font-semibold">(c) Đối chiếu Kỹ thuật vs Vĩ mô</h3>
-        <p class="text-xs text-slate-400 mt-1">Khung giữ chỗ cho Ticket 3 (không có ô nhập khuyến nghị broker).</p>
+      <section class="rounded border border-slate-800 p-4 bg-slate-900/60 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-semibold">(c) Đối chiếu Kỹ thuật vs Vĩ mô</h3>
+          <span id="alignmentBadge" class="text-xs px-2.5 py-1 rounded font-medium border">Chờ xác nhận</span>
+        </div>
+        <p id="alignmentSummary" class="text-xs text-slate-300"></p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="rounded border border-slate-800 bg-slate-950/70 p-3 space-y-1.5">
+            <div class="font-semibold text-emerald-300">Yếu tố ủng hộ từ dữ liệu</div>
+            <ul id="supportList" class="list-disc list-inside space-y-1 text-slate-300"></ul>
+          </div>
+          <div class="rounded border border-slate-800 bg-slate-950/70 p-3 space-y-1.5">
+            <div class="font-semibold text-amber-300">Rủi ro / Điều kiện vô hiệu hóa</div>
+            <ul id="riskList" class="list-disc list-inside space-y-1 text-slate-300"></ul>
+          </div>
+        </div>
       </section>
     </main>
   </div>
@@ -78,20 +100,79 @@
       { sym: 'VNINDEX', sector: 'Chỉ số', tv: 'HOSE:VNINDEX', embedSupported: false }
     ];
     const fallbackIndicators = {
-      VCB: { trend: 'Sideway', mom: 'RSI 52 · MACD phẳng', vol: '0.9x TB', levels: 'HT 88.0 / KC 94.5' },
-      FPT: { trend: 'Tăng', mom: 'RSI 63 · MACD dương', vol: '1.3x TB', levels: 'HT 128.0 / KC 140.0' },
-      HPG: { trend: 'Giảm', mom: 'RSI 39 · MACD âm', vol: '1.1x TB', levels: 'HT 24.8 / KC 27.5' },
-      NVDA: { trend: 'Tăng', mom: 'RSI 61 · MACD dương', vol: '1.2x TB', levels: 'HT 126.0 / KC 145.0' },
-      XAUUSD: { trend: 'Tăng', mom: 'RSI 65 · MACD dương', vol: '1.4x TB', levels: 'HT 2580 / KC 2720' },
-      VNINDEX: { trend: 'Sideway', mom: 'RSI 50 · MACD trung tính', vol: '0.85x TB', levels: 'HT 1245 / KC 1295' }
+      VCB: { trendScore: 0, trend: 'Sideway', mom: 'RSI 52 · MACD phẳng', vol: '0.9x TB', levels: 'HT 88.0 / KC 94.5', rsi: 52 },
+      FPT: { trendScore: 1, trend: 'Tăng', mom: 'RSI 63 · MACD dương', vol: '1.3x TB', levels: 'HT 128.0 / KC 140.0', rsi: 63 },
+      HPG: { trendScore: -1, trend: 'Giảm', mom: 'RSI 39 · MACD âm', vol: '1.1x TB', levels: 'HT 24.8 / KC 27.5', rsi: 39 },
+      NVDA: { trendScore: 1, trend: 'Tăng', mom: 'RSI 61 · MACD dương', vol: '1.2x TB', levels: 'HT 126.0 / KC 145.0', rsi: 61 },
+      XAUUSD: { trendScore: 1, trend: 'Tăng', mom: 'RSI 65 · MACD dương', vol: '1.4x TB', levels: 'HT 2580 / KC 2720', rsi: 65 },
+      VNINDEX: { trendScore: 0, trend: 'Sideway', mom: 'RSI 50 · MACD trung tính', vol: '0.85x TB', levels: 'HT 1245 / KC 1295', rsi: 50 }
+    };
+    const fallbackMacro = {
+      updatedAt: 'Mẫu cục bộ (chưa có ./data/macro.json)',
+      regions: {
+        VN: {
+          rate: { label: 'Lãi suất điều hành', value: '4.50%', delta: 'Ổn định', pressure: 0 },
+          fx: { label: 'Tỷ giá USD/VND', value: '25,450', delta: '+0.4% (Áp lực nhẹ)', pressure: -1 },
+          cpi: { label: 'CPI / Lạm phát', value: '3.6%', delta: 'Trong ngưỡng mục tiêu', pressure: 0 }
+        },
+        US: {
+          rate: { label: 'Lãi suất Fed (FFR)', value: '4.25% - 4.50%', delta: 'Thận trọng', pressure: 0 },
+          fx: { label: 'DXY Index', value: '106.8', delta: '+0.6% (Biến động)', pressure: -1 },
+          cpi: { label: 'US CPI YoY', value: '2.9%', delta: 'Hạ nhiệt dần', pressure: 1 }
+        },
+        GLOBAL: {
+          rate: { label: 'Lợi suất trái phiếu 10Y', value: '4.38%', delta: 'Dao động cao', pressure: -1 },
+          fx: { label: 'USD/VND & DXY', value: 'Theo dõi kép', delta: 'Nhạy cảm tin vĩ mô', pressure: -1 },
+          cpi: { label: 'Lạm phát kỳ vọng', value: 'Cao hơn TB', delta: 'Hỗ trợ tài sản phòng thủ', pressure: 1 }
+        }
+      },
+      sectors: {
+        'Ngân hàng': { pressure: 0, note: 'Biên lãi ròng phân hóa; nhạy cảm với thanh khoản liên ngân hàng và nợ xấu.' },
+        'Công nghệ': { pressure: 1, note: 'Hưởng lợi chu kỳ chuyển đổi số/AI nhưng định giá nhạy cảm với lợi suất dài hạn.' },
+        'Thép': { pressure: -1, note: 'Phụ thuộc nhịp phục hồi bất động sản, đầu tư công và biên giá thép khu vực.' },
+        'US/Tech': { pressure: 1, note: 'Dòng tiền dẫn dắt mạnh nhưng dễ rung lắc quanh kỳ công bố dữ liệu việc làm/lạm phát.' },
+        'Commodity': { pressure: 1, note: 'Nhu cầu phòng thủ & địa chính trị hỗ trợ, song dễ điều chỉnh khi USD bật tăng.' },
+        'Chỉ số': { pressure: 0, note: 'Mặt bằng vĩ mô cân bằng; cần xác nhận thêm thanh khoản và độ rộng thị trường.' }
+      }
     };
     const tfMap = { '15m': '15', '1H': '60', '4H': '240', '1D': 'D' };
 
+    let macroData = fallbackMacro;
+    let macroSourceType = 'Mẫu/cục bộ';
+    let autoTimer = null;
+
     let state = JSON.parse(localStorage.getItem(KEY) || 'null') || {
-      items: defaults, active: 'VCB', tf: '1D', dark: true, updatedAt: ''
+      items: defaults, active: 'VCB', tf: '1D', dark: true, updatedAt: '', autoRefresh: false
     };
     const save = () => localStorage.setItem(KEY, JSON.stringify(state));
     const nowGMT7 = () => new Date().toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false }) + ' (GMT+7)';
+
+    function getRegionKey(item) {
+      if (item.sector.includes('US/')) return 'US';
+      if (item.sector.includes('Commodity')) return 'GLOBAL';
+      return 'VN';
+    }
+
+    function getSectorKey(item) {
+      for (const key of Object.keys(macroData.sectors || fallbackMacro.sectors)) {
+        if (item.sector.toLowerCase().includes(key.toLowerCase())) return key;
+      }
+      return 'Chỉ số';
+    }
+
+    async function loadMacroJson() {
+      try {
+        const res = await fetch('./data/macro.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('no-json');
+        const json = await res.json();
+        if (json && json.regions) {
+          macroData = { ...fallbackMacro, ...json, regions: { ...fallbackMacro.regions, ...json.regions }, sectors: { ...fallbackMacro.sectors, ...(json.sectors || {}) } };
+          macroSourceType = 'Đã đồng bộ từ file định kỳ (./data/macro.json)';
+          return;
+        }
+      } catch (_) {}
+      macroSourceType = navigator.onLine ? 'Mẫu/cục bộ (chưa có ./data/macro.json)' : 'Ngoại tuyến · Fallback cục bộ';
+    }
 
     function getTvSymbol(item) {
       if (item.tv) return item.tv;
@@ -182,7 +263,7 @@
 
     function renderIndicators(item) {
       const data = fallbackIndicators[item.sym] || {
-        trend: 'Chưa có mẫu', mom: 'Cần bổ sung indicators.json', vol: 'N/A', levels: 'Chưa thiết lập'
+        trend: 'Chưa có mẫu', mom: 'Cần bổ sung indicators.json', vol: 'N/A', levels: 'Chưa thiết lập', trendScore: 0, rsi: null
       };
       const cards = [
         ['Xu hướng (EMA/MA)', data.trend],
@@ -196,15 +277,82 @@
           <div class="font-semibold mt-1 text-slate-100">${v}</div>
         </div>
       `).join('');
+      return data;
+    }
+
+    function renderMacroAndAlignment(item, ind) {
+      const regionKey = getRegionKey(item);
+      const region = macroData.regions[regionKey] || fallbackMacro.regions.VN;
+      const sectorKey = getSectorKey(item);
+      const sector = macroData.sectors[sectorKey] || fallbackMacro.sectors['Chỉ số'];
+
+      document.getElementById('macroSourceBadge').textContent = macroSourceType;
+      const metrics = [region.rate, region.fx, region.cpi, { label: `Ngành (${sectorKey})`, value: sector.pressure > 0 ? 'Thuận lợi' : sector.pressure < 0 ? 'Áp lực' : 'Trung tính', delta: 'Bối cảnh ngành' }];
+      document.getElementById('macroGrid').innerHTML = metrics.map(m => `
+        <div class="rounded border border-slate-800 bg-slate-950/70 p-3">
+          <div class="text-xs text-slate-400">${m.label}</div>
+          <div class="font-semibold mt-0.5 text-slate-100">${m.value}</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">${m.delta}</div>
+        </div>
+      `).join('');
+      document.getElementById('macroSectorNote').textContent = sector.note;
+      document.getElementById('macroTimestamp').textContent = `Mốc vĩ mô: ${macroData.updatedAt || 'Chưa rõ'} · Giao diện đồng bộ: ${state.updatedAt || '--:--:-- (GMT+7)'}`;
+
+      const macroScore = (region.rate.pressure || 0) + (region.fx.pressure || 0) + (region.cpi.pressure || 0) + (sector.pressure || 0);
+      const techScore = ind.trendScore || 0;
+
+      let label = 'Chờ xác nhận';
+      let badgeClass = 'bg-slate-800 text-slate-200 border-slate-600';
+      let summary = 'Dữ liệu kỹ thuật và vĩ mô chưa đủ rõ ràng để kết luận đồng thuận.';
+
+      if (ind.rsi === null) {
+        label = 'Chờ xác nhận';
+        summary = `Mã ${item.sym} chưa có bộ chỉ báo mẫu cục bộ; cần bổ sung dữ liệu trước khi đối chiếu.`;
+      } else if (macroScore <= -2 && techScore >= 0) {
+        label = 'Vĩ mô ép giảm';
+        badgeClass = 'bg-rose-950/70 text-rose-300 border-rose-700/60';
+        summary = 'Áp lực tỷ giá/lãi suất/ngành đang lấn át tín hiệu kỹ thuật hiện tại.';
+      } else if (techScore > 0 && macroScore >= 0) {
+        label = 'Đồng thuận tích cực';
+        badgeClass = 'bg-emerald-950/70 text-emerald-300 border-emerald-700/60';
+        summary = 'Xu hướng kỹ thuật và bối cảnh vĩ mô/ngành tương đối đồng pha.';
+      } else if (techScore !== 0 && Math.sign(techScore) !== Math.sign(macroScore)) {
+        label = 'Phân kỳ cảnh báo';
+        badgeClass = 'bg-amber-950/70 text-amber-300 border-amber-700/60';
+        summary = 'Tín hiệu giá/chỉ báo đang đi lệch với biến số vĩ mô hoặc ngành.';
+      }
+
+      const badge = document.getElementById('alignmentBadge');
+      badge.textContent = label;
+      badge.className = `text-xs px-2.5 py-1 rounded font-medium border ${badgeClass}`;
+      document.getElementById('alignmentSummary').textContent = summary;
+
+      const supports = [];
+      const risks = [];
+      if (techScore > 0) supports.push(`Xu hướng kỹ thuật ${ind.trend} (${ind.mom}).`);
+      else if (techScore < 0) risks.push(`Cấu trúc giá đang ở pha ${ind.trend} (${ind.mom}).`);
+      else supports.push(`Giá đi ngang quanh vùng ${ind.levels}, chờ bứt phá xác nhận.`);
+
+      if (sector.pressure > 0) supports.push(`Nhóm ${sectorKey} có bối cảnh hỗ trợ tương đối.`);
+      else risks.push(`Nhóm ${sectorKey} chịu chi phối bởi chu kỳ và áp lực vĩ mô.`);
+
+      if ((region.fx.pressure || 0) < 0) risks.push(`Biến động tỷ giá/FX (${region.fx.value}) có thể tạo lực cản dòng tiền.`);
+      if (ind.rsi && ind.rsi >= 65) risks.push(`RSI ở vùng cao (${ind.rsi}) — rủi ro nhịp rũ bỏ ngắn hạn.`);
+      risks.push(`Vô hiệu hóa kịch bản nếu phá vỡ vùng ${ind.levels} kèm khối lượng xác nhận.`);
+
+      document.getElementById('supportList').innerHTML = (supports.length ? supports : ['Chưa có yếu tố hỗ trợ nổi bật.']).map(x => `<li>${x}</li>`).join('');
+      document.getElementById('riskList').innerHTML = risks.map(x => `<li>${x}</li>`).join('');
     }
 
     function render() {
       document.documentElement.classList.toggle('dark', state.dark);
       document.getElementById('tfSelect').value = state.tf;
+      document.getElementById('autoRefreshToggle').checked = !!state.autoRefresh;
+
       const cur = state.items.find(x => x.sym === state.active) || state.items[0];
       state.active = cur ? cur.sym : '';
       document.getElementById('activeTitle').textContent = `${state.active || 'Chưa chọn'} · ${state.tf}`;
-      document.getElementById('statusBadge').textContent = `Nguồn mẫu/cục bộ · Cập nhật: ${state.updatedAt || '--:--:-- (GMT+7)'}`;
+      document.getElementById('statusBadge').textContent = `${macroSourceType.split(' (')[0]} · Cập nhật: ${state.updatedAt || '--:--:-- (GMT+7)'}`;
 
       const ul = document.getElementById('watchlist');
       ul.innerHTML = '';
@@ -217,7 +365,23 @@
         ul.appendChild(li);
       });
 
-      if (cur) { renderChart(cur); renderIndicators(cur); }
+      if (cur) {
+        renderChart(cur);
+        const ind = renderIndicators(cur);
+        renderMacroAndAlignment(cur, ind);
+      }
+    }
+
+    function setupAutoRefresh() {
+      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+      if (state.autoRefresh) {
+        autoTimer = setInterval(async () => {
+          await loadMacroJson();
+          state.updatedAt = nowGMT7();
+          save();
+          render();
+        }, 5 * 60 * 1000);
+      }
     }
 
     document.getElementById('addBtn').onclick = () => {
@@ -236,10 +400,23 @@
       if (q && found) { state.active = found.sym; save(); render(); }
     };
     document.getElementById('tfSelect').onchange = (e) => { state.tf = e.target.value; save(); render(); };
-    document.getElementById('refreshBtn').onclick = () => { state.updatedAt = nowGMT7(); save(); render(); };
+    document.getElementById('refreshBtn').onclick = async () => {
+      await loadMacroJson();
+      state.updatedAt = nowGMT7();
+      save(); render();
+    };
+    document.getElementById('autoRefreshToggle').onchange = (e) => {
+      state.autoRefresh = e.target.checked;
+      save(); setupAutoRefresh();
+    };
     document.getElementById('themeBtn').onclick = () => { state.dark = !state.dark; save(); render(); };
-    if (!state.updatedAt) state.updatedAt = nowGMT7();
-    render();
+
+    (async () => {
+      await loadMacroJson();
+      if (!state.updatedAt) state.updatedAt = nowGMT7();
+      setupAutoRefresh();
+      render();
+    })();
   </script>
 </body>
 </html>
