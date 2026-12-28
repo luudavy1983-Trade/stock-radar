@@ -1,8 +1,10 @@
 name: AI Stock Radar Pipeline
+
 on:
+  workflow_dispatch:
   schedule:
-    - cron: "0 */2 * * *" # Chạy tự động mỗi 2 tiếng
-  workflow_dispatch: {}
+    # Chạy mỗi 60 phút (điều chỉnh phút/giờ theo múi giờ UTC nếu cần)
+    - cron: "0 * * * *"
 
 permissions:
   contents: write
@@ -11,18 +13,31 @@ jobs:
   run-pipeline:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: "22"
+
+      - name: Install dependencies (if package.json exists)
+        run: |
+          if [ -f package.json ]; then
+            if [ -f package-lock.json ]; then
+              npm ci
+            else
+              npm install
+            fi
+          fi
+
       - name: Run data + AI rotation pipeline
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          TWELVE_DATA_KEY: ${{ secrets.TWELVE_DATA_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/pipeline.mjs
-      - name: Commit data/latest.json
+
+      - name: Commit and push updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
