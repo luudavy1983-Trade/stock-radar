@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28 21:54:34 (GMT+7)",
+  "updatedAt": "2026-12-28 22:45:00 (GMT+7)",
   "usdVnd": "25,920",
   "globalMacroNews": [
     "Why Raising Interest Rates Won’t Fix Geopolitical Inflation: UMD's Michael Faulkender on the November CPI Report | Newswise - Newswise",
@@ -195,16 +195,16 @@
       }
     }
   },
-  "syncedAt": "2026-12-28 21:54:34 (GMT+7)",
-  "provider": "gemini",
-  "model": "gemini-3.1-flash-lite",
+  "syncedAt": "2026-12-28 22:45:00 (GMT+7)",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
   "analysis": {
-    "macro_summary": "Kinh tế vĩ mô cuối năm 2026 ghi nhận sự ổn định trong chính sách tiền tệ, tuy nhiên áp lực lạm phát tiềm ẩn và biến động tỷ giá vẫn là yếu tố cần theo dõi sát sao.",
+    "macro_summary": "Tình hình kinh tế toàn cầu vẫn ổn định, nhưng lạm phát ở Mỹ vẫn cao, gây áp lực lên thị trường tài chính.",
     "market_bias": "Trung lập",
     "highlights": [
-      "Dòng tiền có xu hướng dịch chuyển thận trọng trước kỳ nghỉ lễ cuối năm.",
-      "Nhóm cổ phiếu vốn hóa lớn đang tích lũy chờ đợi thông tin kết quả kinh doanh quý 4.",
-      "Nhà đầu tư tập trung vào các nhóm ngành có tính phòng thủ cao và tăng trưởng bền vững."
+      "Tỷ giá USD/JPY tiếp tục giảm nhẹ",
+      "Chỉ số VIX giảm, giảm độ bất ổn",
+      "Lợi nhuận doanh nghiệp Mỹ tăng 3% so với cùng kỳ"
     ]
   }
 }
