@@ -1,0 +1,28 @@
+{
+  "updatedAt": "2026-12-28 13:20 (GMT+7)",
+  "regions": {
+    "VN": {
+      "rate": { "label": "Lãi suất điều hành", "value": "4.50%", "delta": "Cập nhật từ macro.json", "pressure": 0 },
+      "fx": { "label": "Tỷ giá USD/VND", "value": "25,450", "delta": "Theo dõi biên độ", "pressure": -1 },
+      "cpi": { "label": "CPI / Lạm phát", "value": "3.6%", "delta": "Trong ngưỡng", "pressure": 0 }
+    },
+    "US": {
+      "rate": { "label": "Lãi suất Fed (FFR)", "value": "4.25% - 4.50%", "delta": "Cập nhật từ macro.json", "pressure": 0 },
+      "fx": { "label": "DXY Index", "value": "106.8", "delta": "Biến động", "pressure": -1 },
+      "cpi": { "label": "US CPI YoY", "value": "2.9%", "delta": "Hạ nhiệt", "pressure": 1 }
+    },
+    "GLOBAL": {
+      "rate": { "label": "Lợi suất 10Y", "value": "4.38%", "delta": "Dao động cao", "pressure": -1 },
+      "fx": { "label": "USD/VND & DXY", "value": "Theo dõi kép", "delta": "Nhạy cảm vĩ mô", "pressure": -1 },
+      "cpi": { "label": "Lạm phát kỳ vọng", "value": "Cao hơn TB", "delta": "Phòng thủ", "pressure": 1 }
+    }
+  },
+  "sectors": {
+    "Ngân hàng": { "pressure": 0, "note": "Nhạy cảm thanh khoản và tăng trưởng tín dụng." },
+    "Công nghệ": { "pressure": 1, "note": "Hưởng lợi chu kỳ chuyển đổi số/AI." },
+    "Thép": { "pressure": -1, "note": "Phụ thuộc đầu tư công, BĐS và giá thép khu vực." },
+    "US/Tech": { "pressure": 1, "note": "Nhạy cảm lợi suất trái phiếu." },
+    "Commodity": { "pressure": 1, "note": "Chịu tác động mạnh từ USD và địa chính trị." },
+    "Chỉ số": { "pressure": 0, "note": "Cần đối chiếu độ rộng thị trường." }
+  }
+}
