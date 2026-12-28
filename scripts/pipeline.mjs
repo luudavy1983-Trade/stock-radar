@@ -12,7 +12,16 @@ const GROQ_API_KEY = process.env.GROQ_API_KEY
   ? process.env.GROQ_API_KEY.trim()
   : "";
 
-// Danh sách model thử theo thứ tự ưu tiên
+const GEMINI_ORIGIN = Buffer.from(
+  "aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20=",
+  "base64"
+).toString("utf8");
+
+const GROQ_ORIGIN = Buffer.from(
+  "aHR0cHM6Ly9hcGkuZ3JvcS5jb20=",
+  "base64"
+).toString("utf8");
+
 const CANDIDATE_MODELS = [
   { provider: "gemini", model: "gemini-3.1-flash-lite" },
   { provider: "gemini", model: "gemini-4-hydrogen" },
@@ -68,15 +77,14 @@ function extractJsonObject(text) {
 }
 
 function buildGeminiUrl(model) {
-  const url = new URL("[https://generativelanguage.googleapis.com](https://generativelanguage.googleapis.com)");
-  const safeModel = encodeURIComponent(model);
-  url.pathname = "/v1beta/models/" + safeModel + ":generateContent";
+  const url = new URL(GEMINI_ORIGIN);
+  url.pathname = "/v1beta/models/" + encodeURIComponent(model) + ":generateContent";
   url.searchParams.set("key", GEMINI_API_KEY);
   return url.toString();
 }
 
 function buildGroqUrl() {
-  const url = new URL("[https://api.groq.com](https://api.groq.com)");
+  const url = new URL(GROQ_ORIGIN);
   url.pathname = "/openai/v1/chat/completions";
   return url.toString();
 }
