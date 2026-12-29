@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29 17:46:30 (GMT+7)",
+  "updatedAt": "2026-12-29 18:42:30 (GMT+7)",
   "usdVnd": "25,920",
   "globalMacroNews": [
     "Why Raising Interest Rates Won’t Fix Geopolitical Inflation: UMD's Michael Faulkender on the November CPI Report | Newswise - Newswise",
@@ -195,16 +195,16 @@
       }
     }
   },
-  "syncedAt": "2026-12-29 17:46:30 (GMT+7)",
+  "syncedAt": "2026-12-29 18:42:30 (GMT+7)",
   "provider": "gemini",
   "model": "gemini-3.1-flash-lite",
   "analysis": {
-    "macro_summary": "Kinh tế vĩ mô cuối năm 2026 ghi nhận sự ổn định của mặt bằng lãi suất, tuy nhiên áp lực tỷ giá và biến động từ thị trường quốc tế vẫn là yếu tố cần theo dõi sát sao.",
+    "macro_summary": "Kinh tế vĩ mô cuối năm 2026 duy trì sự ổn định với áp lực lạm phát được kiểm soát, lãi suất neo ở mức hợp lý hỗ trợ thanh khoản hệ thống.",
     "market_bias": "Trung lập",
     "highlights": [
-      "Thanh khoản thị trường duy trì ở mức trung bình trong giai đoạn nghỉ lễ cuối năm.",
-      "Dòng tiền có xu hướng dịch chuyển vào nhóm cổ phiếu vốn hóa lớn có kết quả kinh doanh quý 4 dự báo khả quan.",
-      "Nhà đầu tư đang thận trọng chờ đợi các thông tin về định hướng chính sách tiền tệ cho năm 2027."
+      "Dòng tiền có xu hướng thận trọng trước kỳ nghỉ lễ dài ngày và chốt sổ cuối năm.",
+      "Nhóm cổ phiếu vốn hóa lớn đang tích lũy nền giá mới chờ đợi thông tin kết quả kinh doanh quý 4.",
+      "Khối ngoại duy trì trạng thái giao dịch cân bằng, tập trung vào các mã có câu chuyện tăng trưởng riêng biệt."
     ]
   }
 }
