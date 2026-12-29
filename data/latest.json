@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30 04:36:36 (GMT+7)",
+  "updatedAt": "2026-12-30 05:30:42 (GMT+7)",
   "usdVnd": "25,920",
   "globalMacroNews": [
     "Why Raising Interest Rates Won’t Fix Geopolitical Inflation: UMD's Michael Faulkender on the November CPI Report | Newswise - Newswise",
@@ -195,16 +195,16 @@
       }
     }
   },
-  "syncedAt": "2026-12-30 04:36:36 (GMT+7)",
+  "syncedAt": "2026-12-30 05:30:42 (GMT+7)",
   "provider": "gemini",
   "model": "gemini-3.1-flash-lite",
   "analysis": {
-    "macro_summary": "Thị trường đang trong giai đoạn cuối năm với thanh khoản thấp, tâm lý nhà đầu tư thận trọng chờ đợi các báo cáo kết quả kinh doanh quý 4 và định hướng chính sách tiền tệ đầu năm 2027.",
-    "market_bias": "Trung lập",
+    "macro_summary": "Kinh tế vĩ mô cuối năm 2026 ghi nhận sự ổn định của lạm phát và kỳ vọng nới lỏng chính sách tiền tệ trong năm tới, tạo nền tảng tâm lý tích cực cho nhà đầu tư.",
+    "market_bias": "Tích cực",
     "highlights": [
-      "Dòng tiền có xu hướng rút nhẹ để chốt sổ sách cuối năm tài chính.",
-      "Tâm lý thận trọng bao trùm do thiếu vắng các thông tin hỗ trợ mạnh mẽ trong kỳ nghỉ lễ.",
-      "Nhóm cổ phiếu vốn hóa lớn duy trì trạng thái tích lũy, chờ đợi tín hiệu từ dòng vốn ngoại."
+      "Dòng tiền có xu hướng dịch chuyển mạnh vào nhóm cổ phiếu vốn hóa lớn và tài chính đón đầu kỳ vọng tăng trưởng năm 2027.",
+      "Tâm lý thị trường cải thiện rõ rệt nhờ áp lực tỷ giá hạ nhiệt và thanh khoản hệ thống dồi dào.",
+      "Nhà đầu tư nước ngoài bắt đầu quay lại mua ròng tại các vùng định giá hấp dẫn trước thềm năm mới."
     ]
   }
 }
