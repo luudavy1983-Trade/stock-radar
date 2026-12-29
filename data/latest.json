@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30 05:30:42 (GMT+7)",
+  "updatedAt": "2026-12-30 06:30:18 (GMT+7)",
   "usdVnd": "25,920",
   "globalMacroNews": [
     "Why Raising Interest Rates Won’t Fix Geopolitical Inflation: UMD's Michael Faulkender on the November CPI Report | Newswise - Newswise",
@@ -195,16 +195,16 @@
       }
     }
   },
-  "syncedAt": "2026-12-30 05:30:42 (GMT+7)",
+  "syncedAt": "2026-12-30 06:30:18 (GMT+7)",
   "provider": "gemini",
   "model": "gemini-3.1-flash-lite",
   "analysis": {
-    "macro_summary": "Kinh tế vĩ mô cuối năm 2026 ghi nhận sự ổn định của lạm phát và kỳ vọng nới lỏng chính sách tiền tệ trong năm tới, tạo nền tảng tâm lý tích cực cho nhà đầu tư.",
+    "macro_summary": "Kinh tế vĩ mô cuối năm 2026 duy trì ổn định với áp lực lạm phát được kiểm soát, kỳ vọng vào chính sách tiền tệ nới lỏng hơn trong năm 2027 hỗ trợ tâm lý nhà đầu tư.",
     "market_bias": "Tích cực",
     "highlights": [
-      "Dòng tiền có xu hướng dịch chuyển mạnh vào nhóm cổ phiếu vốn hóa lớn và tài chính đón đầu kỳ vọng tăng trưởng năm 2027.",
-      "Tâm lý thị trường cải thiện rõ rệt nhờ áp lực tỷ giá hạ nhiệt và thanh khoản hệ thống dồi dào.",
-      "Nhà đầu tư nước ngoài bắt đầu quay lại mua ròng tại các vùng định giá hấp dẫn trước thềm năm mới."
+      "Dòng tiền có xu hướng dịch chuyển vào nhóm cổ phiếu vốn hóa lớn và tài chính đón đầu kỳ báo cáo kết quả kinh doanh quý 4.",
+      "Khối ngoại duy trì trạng thái mua ròng nhẹ, củng cố niềm tin vào sự phục hồi của thị trường chứng khoán Việt Nam.",
+      "Thanh khoản thị trường cải thiện rõ rệt trước thềm nghỉ lễ, phản ánh tâm lý lạc quan của dòng tiền nội."
     ]
   }
 }
