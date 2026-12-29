@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30 00:40:36 (GMT+7)",
+  "updatedAt": "2026-12-30 01:44:41 (GMT+7)",
   "usdVnd": "25,920",
   "globalMacroNews": [
     "Why Raising Interest Rates Won’t Fix Geopolitical Inflation: UMD's Michael Faulkender on the November CPI Report | Newswise - Newswise",
@@ -195,16 +195,16 @@
       }
     }
   },
-  "syncedAt": "2026-12-30 00:40:36 (GMT+7)",
+  "syncedAt": "2026-12-30 01:44:41 (GMT+7)",
   "provider": "gemini",
   "model": "gemini-3.1-flash-lite",
   "analysis": {
-    "macro_summary": "Kinh tế vĩ mô cuối năm 2026 ghi nhận sự ổn định của mặt bằng lãi suất, tuy nhiên áp lực lạm phát tiềm ẩn và biến động tỷ giá vẫn là rào cản chính đối với dòng vốn ngoại.",
-    "market_bias": "Trung lập",
+    "macro_summary": "Kinh tế vĩ mô cuối năm 2026 ổn định với áp lực lạm phát được kiểm soát, kỳ vọng chính sách tiền tệ nới lỏng hỗ trợ thanh khoản thị trường.",
+    "market_bias": "Tích cực",
     "highlights": [
-      "Thanh khoản thị trường duy trì ở mức trung bình khi nhà đầu tư thận trọng trước kỳ nghỉ lễ dài ngày.",
-      "Dòng tiền có xu hướng dịch chuyển sang các nhóm ngành phòng thủ và cổ phiếu có cổ tức tiền mặt cao.",
-      "Áp lực bán ròng từ khối ngoại vẫn tiếp diễn nhưng đã có dấu hiệu chững lại tại các mã vốn hóa lớn."
+      "Dòng tiền khối ngoại có dấu hiệu quay trở lại các nhóm ngành vốn hóa lớn.",
+      "Tâm lý nhà đầu tư cải thiện nhờ kỳ vọng kết quả kinh doanh quý 4 khả quan.",
+      "Thanh khoản thị trường duy trì ở mức ổn định, tạo nền tảng cho xu hướng tăng điểm cuối năm."
     ]
   }
 }
