@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30 11:51:44 (GMT+7)",
+  "updatedAt": "2026-12-30 12:48:49 (GMT+7)",
   "usdVnd": "25,920",
   "globalMacroNews": [
     "Why Raising Interest Rates Won’t Fix Geopolitical Inflation: UMD's Michael Faulkender on the November CPI Report | Newswise - Newswise",
@@ -195,16 +195,16 @@
       }
     }
   },
-  "syncedAt": "2026-12-30 11:51:44 (GMT+7)",
+  "syncedAt": "2026-12-30 12:48:49 (GMT+7)",
   "provider": "gemini",
-  "model": "gemini-3.1-flash-lite",
+  "model": "gemini-4-hydrogen",
   "analysis": {
-    "macro_summary": "Thị trường cuối năm 2026 đang trong giai đoạn chốt sổ, thanh khoản duy trì ở mức thấp do tâm lý nghỉ lễ và chờ đợi định hướng chính sách tiền tệ cho năm mới.",
+    "macro_summary": "Chưa ghi nhận dữ liệu vĩ mô và tín hiệu dòng tiền mới tại thời điểm đồng bộ 30/12/2026; cần tiếp tục theo dõi thêm dữ liệu cập nhật từ thị trường.",
     "market_bias": "Trung lập",
     "highlights": [
-      "Dòng tiền khối ngoại có xu hướng thận trọng, tập trung cơ cấu danh mục cuối năm.",
-      "Áp lực bán giải chấp giảm đáng kể, thị trường thiếu động lực bứt phá mạnh trong ngắn hạn.",
-      "Nhà đầu tư ưu tiên nắm giữ tiền mặt và quan sát các nhóm ngành có triển vọng tăng trưởng trong quý 1/2027."
+      "Dữ liệu vĩ mô tham chiếu hiện chưa có cập nhật mới để đánh giá tác động lên thị trường.",
+      "Chưa phát sinh tín hiệu dòng tiền nổi bật trong danh sách theo dõi tại thời điểm đồng bộ trưa 30/12/2026.",
+      "Ưu tiên trạng thái quan sát và chờ tín hiệu xác nhận dòng tiền rõ ràng hơn trước khi hành động."
     ]
   }
 }
