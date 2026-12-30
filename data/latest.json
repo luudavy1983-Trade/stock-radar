@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31 04:35:40 (GMT+7)",
+  "updatedAt": "2026-12-31 05:36:42 (GMT+7)",
   "usdVnd": "25,920",
   "globalMacroNews": [
     "Why Raising Interest Rates Won’t Fix Geopolitical Inflation: UMD's Michael Faulkender on the November CPI Report | Newswise - Newswise",
@@ -195,16 +195,16 @@
       }
     }
   },
-  "syncedAt": "2026-12-31 04:35:40 (GMT+7)",
+  "syncedAt": "2026-12-31 05:36:42 (GMT+7)",
   "provider": "gemini",
   "model": "gemini-3.1-flash-lite",
   "analysis": {
-    "macro_summary": "Kinh tế vĩ mô cuối năm 2026 ghi nhận sự ổn định của lạm phát toàn cầu, tuy nhiên áp lực từ chính sách tiền tệ thắt chặt tại các nền kinh tế lớn vẫn duy trì tâm lý thận trọng cho dòng tiền khối ngoại.",
-    "market_bias": "Trung lập",
+    "macro_summary": "Kinh tế vĩ mô cuối năm 2026 ghi nhận sự ổn định của lạm phát và lãi suất, tạo nền tảng cho tâm lý nhà đầu tư lạc quan trước thềm năm mới.",
+    "market_bias": "Tích cực",
     "highlights": [
-      "Thị trường đang trong giai đoạn tích lũy cuối năm với thanh khoản thấp do kỳ nghỉ lễ kéo dài.",
-      "Dòng tiền nội tập trung phân hóa vào nhóm cổ phiếu vốn hóa vừa và nhỏ có câu chuyện tăng trưởng riêng.",
-      "Nhà đầu tư ưu tiên quản trị rủi ro, chờ đợi các tín hiệu định hướng chính sách cho năm 2027."
+      "Dòng tiền có xu hướng dịch chuyển mạnh vào nhóm cổ phiếu vốn hóa lớn và tài chính.",
+      "Tâm lý thị trường cải thiện nhờ kỳ vọng vào các chính sách hỗ trợ tăng trưởng trong năm 2027.",
+      "Thanh khoản thị trường duy trì ở mức cao, phản ánh sự tự tin của dòng vốn khối ngoại và nội địa."
     ]
   }
 }
