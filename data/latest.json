@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30 16:45:49 (GMT+7)",
+  "updatedAt": "2026-12-30 17:43:30 (GMT+7)",
   "usdVnd": "25,920",
   "globalMacroNews": [
     "Why Raising Interest Rates Won’t Fix Geopolitical Inflation: UMD's Michael Faulkender on the November CPI Report | Newswise - Newswise",
@@ -195,16 +195,16 @@
       }
     }
   },
-  "syncedAt": "2026-12-30 16:45:49 (GMT+7)",
+  "syncedAt": "2026-12-30 17:43:30 (GMT+7)",
   "provider": "gemini",
   "model": "gemini-3.1-flash-lite",
   "analysis": {
-    "macro_summary": "Thị trường chứng khoán Việt Nam kết thúc năm 2026 với tâm lý thận trọng trước thềm nghỉ lễ, dòng tiền có xu hướng chốt lời ngắn hạn và chờ đợi định hướng chính sách tài khóa cho năm 2027.",
-    "market_bias": "Trung lập",
+    "macro_summary": "Kinh tế vĩ mô cuối năm 2026 ghi nhận sự ổn định của lạm phát và lãi suất, tạo nền tảng cho tâm lý nhà đầu tư trước thềm năm mới.",
+    "market_bias": "Tích cực",
     "highlights": [
-      "Áp lực bán gia tăng tại nhóm cổ phiếu vốn hóa lớn trong phiên cuối năm.",
-      "Dòng tiền khối ngoại duy trì trạng thái giao dịch thận trọng, tập trung vào các mã blue-chip có nền tảng cơ bản tốt.",
-      "Thanh khoản thị trường sụt giảm do tâm lý nghỉ lễ và thiếu vắng các thông tin hỗ trợ mới."
+      "Dòng tiền có xu hướng gia tăng vào nhóm cổ phiếu vốn hóa lớn và tài chính.",
+      "Tâm lý thị trường cải thiện nhờ kỳ vọng vào các chính sách hỗ trợ tăng trưởng trong năm 2027.",
+      "Khối ngoại duy trì trạng thái mua ròng nhẹ, củng cố đà hồi phục của chỉ số chung."
     ]
   }
 }
