@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30 10:48:57 (GMT+7)",
+  "updatedAt": "2026-12-30 11:51:44 (GMT+7)",
   "usdVnd": "25,920",
   "globalMacroNews": [
     "Why Raising Interest Rates Won’t Fix Geopolitical Inflation: UMD's Michael Faulkender on the November CPI Report | Newswise - Newswise",
@@ -195,16 +195,16 @@
       }
     }
   },
-  "syncedAt": "2026-12-30 10:48:57 (GMT+7)",
+  "syncedAt": "2026-12-30 11:51:44 (GMT+7)",
   "provider": "gemini",
   "model": "gemini-3.1-flash-lite",
   "analysis": {
-    "macro_summary": "Thị trường cuối năm 2026 ghi nhận sự ổn định của tỷ giá và lãi suất, dòng tiền có xu hướng chốt lời ngắn hạn trước kỳ nghỉ lễ dài ngày.",
+    "macro_summary": "Thị trường cuối năm 2026 đang trong giai đoạn chốt sổ, thanh khoản duy trì ở mức thấp do tâm lý nghỉ lễ và chờ đợi định hướng chính sách tiền tệ cho năm mới.",
     "market_bias": "Trung lập",
     "highlights": [
-      "Thanh khoản thị trường duy trì ở mức trung bình do tâm lý thận trọng trước thềm năm mới.",
-      "Khối ngoại có dấu hiệu giao dịch cân bằng, tập trung vào các nhóm cổ phiếu vốn hóa lớn có nền tảng cơ bản tốt.",
-      "Áp lực bán kỹ thuật xuất hiện tại các vùng kháng cự ngắn hạn khi nhà đầu tư ưu tiên bảo toàn lợi nhuận."
+      "Dòng tiền khối ngoại có xu hướng thận trọng, tập trung cơ cấu danh mục cuối năm.",
+      "Áp lực bán giải chấp giảm đáng kể, thị trường thiếu động lực bứt phá mạnh trong ngắn hạn.",
+      "Nhà đầu tư ưu tiên nắm giữ tiền mặt và quan sát các nhóm ngành có triển vọng tăng trưởng trong quý 1/2027."
     ]
   }
 }
