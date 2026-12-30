@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30 09:47:01 (GMT+7)",
+  "updatedAt": "2026-12-30 10:48:57 (GMT+7)",
   "usdVnd": "25,920",
   "globalMacroNews": [
     "Why Raising Interest Rates Won’t Fix Geopolitical Inflation: UMD's Michael Faulkender on the November CPI Report | Newswise - Newswise",
@@ -195,16 +195,16 @@
       }
     }
   },
-  "syncedAt": "2026-12-30 09:47:01 (GMT+7)",
+  "syncedAt": "2026-12-30 10:48:57 (GMT+7)",
   "provider": "gemini",
   "model": "gemini-3.1-flash-lite",
   "analysis": {
-    "macro_summary": "Thị trường đang trong giai đoạn cuối năm với thanh khoản thấp, tâm lý nhà đầu tư thận trọng chờ đợi các báo cáo tài chính quý 4 và định hướng chính sách tiền tệ cho năm mới.",
+    "macro_summary": "Thị trường cuối năm 2026 ghi nhận sự ổn định của tỷ giá và lãi suất, dòng tiền có xu hướng chốt lời ngắn hạn trước kỳ nghỉ lễ dài ngày.",
     "market_bias": "Trung lập",
     "highlights": [
-      "Dòng tiền có xu hướng chốt lời ngắn hạn trước kỳ nghỉ lễ kéo dài.",
-      "Khối ngoại duy trì trạng thái giao dịch thận trọng, tập trung vào các cổ phiếu vốn hóa lớn có nền tảng cơ bản tốt.",
-      "Áp lực tỷ giá vẫn là yếu tố cần theo dõi sát sao trong bối cảnh biến động kinh tế toàn cầu cuối năm."
+      "Thanh khoản thị trường duy trì ở mức trung bình do tâm lý thận trọng trước thềm năm mới.",
+      "Khối ngoại có dấu hiệu giao dịch cân bằng, tập trung vào các nhóm cổ phiếu vốn hóa lớn có nền tảng cơ bản tốt.",
+      "Áp lực bán kỹ thuật xuất hiện tại các vùng kháng cự ngắn hạn khi nhà đầu tư ưu tiên bảo toàn lợi nhuận."
     ]
   }
 }
