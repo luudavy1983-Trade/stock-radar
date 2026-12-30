@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-30 03:36 (GMT+7)",
+  "updatedAt": "2026-12-30 07:41 (GMT+7)",
   "regions": {
     "VN": {
       "rate": { "label": "Lãi suất điều hành", "value": "4.50%", "delta": "Cập nhật cron", "pressure": 0 },
-      "fx": { "label": "Tỷ giá USD/VND", "value": "25,974", "delta": "Nguồn tỷ giá mở", "pressure": -1 },
+      "fx": { "label": "Tỷ giá USD/VND", "value": "25,954", "delta": "Nguồn tỷ giá mở", "pressure": -1 },
       "cpi": { "label": "CPI / Lạm phát", "value": "3.6%", "delta": "Cần đối chiếu GSO", "pressure": 0 }
     },
     "US": {
@@ -13,7 +13,7 @@
     },
     "GLOBAL": {
       "rate": { "label": "Lợi suất 10Y", "value": "4.38%", "delta": "Cấu hình thủ công", "pressure": -1 },
-      "fx": { "label": "USD/VND & DXY", "value": "25,974 / 106.8", "delta": "Theo dõi kép", "pressure": -1 },
+      "fx": { "label": "USD/VND & DXY", "value": "25,954 / 106.8", "delta": "Theo dõi kép", "pressure": -1 },
       "cpi": { "label": "Lạm phát kỳ vọng", "value": "Cao hơn TB", "delta": "Phòng thủ", "pressure": 1 }
     }
   },
