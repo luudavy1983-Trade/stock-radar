@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01 03:34:17 (GMT+7)",
+  "updatedAt": "2027-01-01 04:31:16 (GMT+7)",
   "usdVnd": "25,920",
   "globalMacroNews": [
     "Why Raising Interest Rates Won’t Fix Geopolitical Inflation: UMD's Michael Faulkender on the November CPI Report | Newswise - Newswise",
@@ -195,16 +195,16 @@
       }
     }
   },
-  "syncedAt": "2027-01-01 03:34:17 (GMT+7)",
-  "provider": "groq",
-  "model": "openai/gpt-oss-20b",
+  "syncedAt": "2027-01-01 04:31:16 (GMT+7)",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
   "analysis": {
-    "macro_summary": "Tăng trưởng GDP chậm, lạm phát ổn định, thị trường chứng khoán có xu hướng tăng nhẹ.",
+    "macro_summary": "Thị trường khởi đầu năm 2027 với tâm lý thận trọng khi các nhà đầu tư chờ đợi định hướng chính sách tiền tệ mới và dữ liệu tăng trưởng kinh tế quý đầu năm.",
     "market_bias": "Trung lập",
     "highlights": [
-      "Lạm phát giảm nhẹ, PMI sản xuất tăng 0.5 điểm",
-      "Tỷ giá USD/JPY tăng 0.3%",
-      "Chỉ số VN-Index tăng 0.8%"
+      "Dòng tiền có xu hướng dịch chuyển sang các nhóm ngành phòng thủ và cổ phiếu có cổ tức cao.",
+      "Áp lực chốt lời ngắn hạn xuất hiện sau giai đoạn tăng điểm cuối năm 2026.",
+      "Nhà đầu tư tập trung quan sát biến động tỷ giá và lộ trình lãi suất của các ngân hàng trung ương lớn."
     ]
   }
 }
