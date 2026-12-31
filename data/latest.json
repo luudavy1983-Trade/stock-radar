@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01 01:40:54 (GMT+7)",
+  "updatedAt": "2027-01-01 02:40:07 (GMT+7)",
   "usdVnd": "25,920",
   "globalMacroNews": [
     "Why Raising Interest Rates Won’t Fix Geopolitical Inflation: UMD's Michael Faulkender on the November CPI Report | Newswise - Newswise",
@@ -195,16 +195,16 @@
       }
     }
   },
-  "syncedAt": "2027-01-01 01:40:54 (GMT+7)",
+  "syncedAt": "2027-01-01 02:40:07 (GMT+7)",
   "provider": "gemini",
   "model": "gemini-3.1-flash-lite",
   "analysis": {
-    "macro_summary": "Kinh tế vĩ mô đầu năm 2027 đang trong giai đoạn ổn định với kỳ vọng chính sách tiền tệ nới lỏng hỗ trợ tăng trưởng, dù áp lực lạm phát toàn cầu vẫn cần theo dõi sát sao.",
+    "macro_summary": "Thị trường bước vào năm 2027 với tâm lý thận trọng khi chờ đợi các chính sách điều hành mới từ Chính phủ và áp lực lạm phát toàn cầu vẫn còn hiện hữu.",
     "market_bias": "Trung lập",
     "highlights": [
-      "Dòng tiền đầu năm thường có xu hướng thận trọng chờ đợi các báo cáo kết quả kinh doanh quý 4/2026.",
-      "Tâm lý nhà đầu tư tập trung vào các nhóm ngành có tính phòng thủ và hưởng lợi từ đầu tư công.",
-      "Thanh khoản thị trường dự kiến sẽ cải thiện dần sau kỳ nghỉ lễ khi các quỹ đầu tư tái cơ cấu danh mục."
+      "Dòng tiền có xu hướng phân hóa mạnh vào các nhóm ngành có nền tảng cơ bản vững chắc.",
+      "Nhà đầu tư ưu tiên chiến lược phòng thủ trong bối cảnh thanh khoản thị trường chưa có sự đột phá.",
+      "Theo dõi sát sao các dữ liệu vĩ mô đầu năm để xác định xu hướng dòng vốn khối ngoại."
     ]
   }
 }
