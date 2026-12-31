@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01 04:31:16 (GMT+7)",
+  "updatedAt": "2027-01-01 05:34:19 (GMT+7)",
   "usdVnd": "25,920",
   "globalMacroNews": [
     "Why Raising Interest Rates Won’t Fix Geopolitical Inflation: UMD's Michael Faulkender on the November CPI Report | Newswise - Newswise",
@@ -195,7 +195,7 @@
       }
     }
   },
-  "syncedAt": "2027-01-01 04:31:16 (GMT+7)",
+  "syncedAt": "2027-01-01 05:34:19 (GMT+7)",
   "provider": "gemini",
   "model": "gemini-3.1-flash-lite",
   "analysis": {
@@ -203,8 +203,8 @@
     "market_bias": "Trung lập",
     "highlights": [
       "Dòng tiền có xu hướng dịch chuyển sang các nhóm ngành phòng thủ và cổ phiếu có cổ tức cao.",
-      "Áp lực chốt lời ngắn hạn xuất hiện sau giai đoạn tăng điểm cuối năm 2026.",
-      "Nhà đầu tư tập trung quan sát biến động tỷ giá và lộ trình lãi suất của các ngân hàng trung ương lớn."
+      "Áp lực tỷ giá và biến động giá năng lượng toàn cầu vẫn là yếu tố rủi ro cần theo dõi sát.",
+      "Thanh khoản thị trường duy trì ở mức trung bình trong những phiên giao dịch đầu năm mới."
     ]
   }
 }
