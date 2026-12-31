@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31 12:49:34 (GMT+7)",
+  "updatedAt": "2026-12-31 13:58:48 (GMT+7)",
   "usdVnd": "25,920",
   "globalMacroNews": [
     "Why Raising Interest Rates Won’t Fix Geopolitical Inflation: UMD's Michael Faulkender on the November CPI Report | Newswise - Newswise",
@@ -195,16 +195,16 @@
       }
     }
   },
-  "syncedAt": "2026-12-31 12:49:34 (GMT+7)",
+  "syncedAt": "2026-12-31 13:58:48 (GMT+7)",
   "provider": "gemini",
   "model": "gemini-3.1-flash-lite",
   "analysis": {
-    "macro_summary": "Kinh tế vĩ mô cuối năm 2026 ghi nhận sự ổn định của lạm phát và lãi suất, tạo nền tảng cho dòng tiền quay trở lại các nhóm ngành tăng trưởng.",
+    "macro_summary": "Kinh tế vĩ mô cuối năm 2026 ổn định với áp lực lạm phát được kiểm soát, kỳ vọng chính sách tiền tệ nới lỏng hơn trong năm 2027 hỗ trợ tâm lý nhà đầu tư.",
     "market_bias": "Tích cực",
     "highlights": [
-      "Dòng tiền khối ngoại có dấu hiệu quay trở lại thị trường trong giai đoạn cuối năm.",
-      "Nhóm cổ phiếu ngân hàng và công nghệ dẫn dắt đà tăng nhờ kết quả kinh doanh quý 4 khả quan.",
-      "Tâm lý nhà đầu tư cải thiện rõ rệt trước kỳ vọng về chính sách tiền tệ nới lỏng trong năm 2027."
+      "Dòng tiền khối ngoại có dấu hiệu quay trở lại các nhóm cổ phiếu vốn hóa lớn cuối năm.",
+      "Nhóm ngành tài chính và công nghệ dẫn dắt đà tăng nhờ kỳ vọng tăng trưởng lợi nhuận quý 4.",
+      "Thanh khoản thị trường cải thiện rõ rệt trong phiên giao dịch cuối cùng của năm 2026."
     ]
   }
 }
