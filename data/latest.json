@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02 01:40:02 (GMT+7)",
+  "updatedAt": "2027-01-02 02:40:22 (GMT+7)",
   "usdVnd": "25,920",
   "globalMacroNews": [
     "Why Raising Interest Rates Won’t Fix Geopolitical Inflation: UMD's Michael Faulkender on the November CPI Report | Newswise - Newswise",
@@ -195,16 +195,16 @@
       }
     }
   },
-  "syncedAt": "2027-01-02 01:40:02 (GMT+7)",
+  "syncedAt": "2027-01-02 02:40:22 (GMT+7)",
   "provider": "gemini",
   "model": "gemini-3.1-flash-lite",
   "analysis": {
-    "macro_summary": "Thị trường khởi đầu năm 2027 với tâm lý thận trọng khi nhà đầu tư chờ đợi các báo cáo định hướng chính sách tiền tệ đầu năm và dữ liệu lạm phát mới nhất.",
+    "macro_summary": "Thị trường khởi đầu năm 2027 với tâm thế thận trọng khi các nhà đầu tư chờ đợi dữ liệu vĩ mô đầu tháng và định hướng chính sách tiền tệ mới.",
     "market_bias": "Trung lập",
     "highlights": [
-      "Dòng tiền có xu hướng dịch chuyển sang các nhóm ngành phòng thủ đầu năm.",
-      "Áp lực chốt lời ngắn hạn xuất hiện sau giai đoạn tăng điểm cuối năm 2026.",
-      "Nhà đầu tư tập trung quan sát biến động tỷ giá và lãi suất điều hành trong quý 1/2027."
+      "Thanh khoản thị trường duy trì ở mức thấp trong những phiên đầu năm mới.",
+      "Nhà đầu tư tập trung quan sát biến động tỷ giá và áp lực lạm phát đầu năm.",
+      "Dòng tiền có xu hướng phân hóa mạnh vào các nhóm ngành có triển vọng tăng trưởng ổn định."
     ]
   }
 }
