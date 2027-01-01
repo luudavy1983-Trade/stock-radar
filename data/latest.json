@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01 21:46:40 (GMT+7)",
+  "updatedAt": "2027-01-01 22:43:35 (GMT+7)",
   "usdVnd": "25,920",
   "globalMacroNews": [
     "Why Raising Interest Rates Won’t Fix Geopolitical Inflation: UMD's Michael Faulkender on the November CPI Report | Newswise - Newswise",
@@ -195,16 +195,16 @@
       }
     }
   },
-  "syncedAt": "2027-01-01 21:46:40 (GMT+7)",
+  "syncedAt": "2027-01-01 22:43:35 (GMT+7)",
   "provider": "gemini",
   "model": "gemini-3.1-flash-lite",
   "analysis": {
-    "macro_summary": "Nền kinh tế bước vào năm 2027 với kỳ vọng ổn định, lãi suất duy trì ở mức hợp lý hỗ trợ thanh khoản, tuy nhiên áp lực lạm phát toàn cầu vẫn là biến số cần theo dõi.",
+    "macro_summary": "Nền kinh tế bước vào năm 2027 với kỳ vọng ổn định, lãi suất duy trì ở mức hợp lý hỗ trợ thanh khoản thị trường.",
     "market_bias": "Trung lập",
     "highlights": [
-      "Dòng tiền đầu năm có xu hướng thận trọng, tập trung vào các nhóm ngành có nền tảng cơ bản vững chắc.",
-      "Nhà đầu tư đang chờ đợi các báo cáo kết quả kinh doanh quý 4/2026 để định hình xu hướng cho nửa đầu năm 2027.",
-      "Thị trường duy trì trạng thái tích lũy, chưa xuất hiện tín hiệu bứt phá mạnh mẽ từ khối ngoại."
+      "Dòng tiền đầu năm có xu hướng thận trọng chờ đợi báo cáo kết quả kinh doanh quý 4/2026.",
+      "Nhóm cổ phiếu công nghệ và năng lượng tái tạo được dự báo dẫn dắt xu hướng tăng trưởng.",
+      "Nhà đầu tư tập trung vào các chính sách điều tiết vĩ mô mới trong kỳ họp đầu năm."
     ]
   }
 }
