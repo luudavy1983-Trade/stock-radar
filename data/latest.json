@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01 16:46:15 (GMT+7)",
+  "updatedAt": "2027-01-01 17:44:05 (GMT+7)",
   "usdVnd": "25,920",
   "globalMacroNews": [
     "Why Raising Interest Rates Won’t Fix Geopolitical Inflation: UMD's Michael Faulkender on the November CPI Report | Newswise - Newswise",
@@ -195,16 +195,16 @@
       }
     }
   },
-  "syncedAt": "2027-01-01 16:46:15 (GMT+7)",
+  "syncedAt": "2027-01-01 17:44:05 (GMT+7)",
   "provider": "gemini",
   "model": "gemini-3.1-flash-lite",
   "analysis": {
-    "macro_summary": "Thị trường khởi đầu năm 2027 với tâm lý thận trọng khi nhà đầu tư chờ đợi các báo cáo định hướng chính sách tiền tệ và dữ liệu tăng trưởng kinh tế quý đầu năm.",
+    "macro_summary": "Kinh tế vĩ mô đầu năm 2027 duy trì sự ổn định với kỳ vọng phục hồi từ các chính sách hỗ trợ tăng trưởng, tuy nhiên áp lực lạm phát và biến động tỷ giá vẫn là yếu tố cần theo dõi sát sao.",
     "market_bias": "Trung lập",
     "highlights": [
-      "Thanh khoản thị trường duy trì ở mức thấp trong phiên giao dịch đầu năm mới.",
-      "Nhà đầu tư tập trung quan sát biến động tỷ giá và lãi suất điều hành.",
-      "Dòng tiền có xu hướng phân hóa mạnh vào các nhóm ngành có kết quả kinh doanh dự báo khả quan."
+      "Dòng tiền có xu hướng thận trọng trong tuần giao dịch đầu năm mới.",
+      "Nhóm cổ phiếu vốn hóa lớn đang tích lũy chờ đợi thông tin kết quả kinh doanh quý 4/2026.",
+      "Khối ngoại duy trì trạng thái giao dịch cân bằng, tập trung vào các mã Bluechip có nền tảng cơ bản tốt."
     ]
   }
 }
