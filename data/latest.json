@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01 07:50:58 (GMT+7)",
+  "updatedAt": "2027-01-01 08:59:03 (GMT+7)",
   "usdVnd": "25,920",
   "globalMacroNews": [
     "Why Raising Interest Rates Won’t Fix Geopolitical Inflation: UMD's Michael Faulkender on the November CPI Report | Newswise - Newswise",
@@ -195,16 +195,16 @@
       }
     }
   },
-  "syncedAt": "2027-01-01 07:50:58 (GMT+7)",
+  "syncedAt": "2027-01-01 08:59:03 (GMT+7)",
   "provider": "gemini",
   "model": "gemini-3.1-flash-lite",
   "analysis": {
-    "macro_summary": "Thị trường khởi đầu năm 2027 với tâm lý thận trọng khi nhà đầu tư chờ đợi các báo cáo định hướng chính sách tiền tệ đầu năm và dữ liệu lạm phát mới nhất.",
+    "macro_summary": "Năm mới 2027 bắt đầu với kỳ vọng về sự ổn định chính sách tiền tệ và đà phục hồi từ các ngành xuất khẩu chủ lực.",
     "market_bias": "Trung lập",
     "highlights": [
-      "Thanh khoản thị trường dự kiến duy trì ở mức thấp trong tuần giao dịch đầu năm do tâm lý nghỉ lễ kéo dài.",
-      "Nhà đầu tư tập trung vào các nhóm ngành có tính phòng thủ và cổ phiếu có câu chuyện tăng trưởng riêng biệt.",
-      "Áp lực tỷ giá và biến động từ thị trường tài chính toàn cầu vẫn là yếu tố cần theo dõi sát sao trong quý 1/2027."
+      "Thị trường đang trong giai đoạn chờ đợi các báo cáo kết quả kinh doanh quý 4/2026.",
+      "Dòng tiền có xu hướng dịch chuyển sang nhóm cổ phiếu vốn hóa vừa và nhỏ sau kỳ nghỉ lễ.",
+      "Áp lực tỷ giá hạ nhiệt tạo dư địa cho các doanh nghiệp có dư nợ vay ngoại tệ lớn."
     ]
   }
 }
